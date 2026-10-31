@@ -9,8 +9,16 @@ const serif = Fraunces({ subsets: ["latin"], style: ["normal", "italic"], variab
 const body = DM_Sans({ subsets: ["latin"], variable: "--font-body", display: "swap" });
 
 export const metadata: Metadata = {
-  // Absolute base for og:image etc. Override with NEXT_PUBLIC_SITE_URL once there's a custom domain.
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? (process.env.VERCEL ? "https://eipw2.vercel.app" : "http://localhost:5173")),
+  // Absolute base for og:image etc. On Vercel, VERCEL_PROJECT_PRODUCTION_URL is the project's primary
+  // production domain (eipw.online once it's attached), so no env var is needed. NEXT_PUBLIC_SITE_URL overrides.
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL ??
+      (process.env.VERCEL_PROJECT_PRODUCTION_URL
+        ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+        : process.env.VERCEL
+          ? "https://eipw2.vercel.app"
+          : "http://localhost:5173"),
+  ),
   title: "EIPW 2.0 | East India Pre-Worlds 2026",
   description:
     "East India Pre-Worlds 2.0 — an online BPD tournament by Kronicle, KIIT. 5th–6th December 2026. Open, Novice & Schools.",
