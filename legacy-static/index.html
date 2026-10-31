@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EIPW 2.0 | East India Pre-Worlds 2026</title>
+  <meta name="description" content="East India Pre-Worlds 2.0 — an online BPD tournament by Kronicle, KIIT. 5th–6th December 2026. Open, Novice & Schools.">
+  <meta property="og:title" content="EIPW 2.0 | East India Pre-Worlds">
+  <meta property="og:description" content="From the East, to the world. 5th–6th December 2026 · Online BPD.">
+  <meta property="og:image" content="assets/eipw-poster.jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- reusable SVG: Konark wheel -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="wheel" viewBox="0 0 200 200">
+      <g fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="100" cy="100" r="96"/>
+        <circle cx="100" cy="100" r="88" stroke-dasharray="2 5" stroke-width="3"/>
+        <circle cx="100" cy="100" r="70"/>
+        <circle cx="100" cy="100" r="22"/>
+        <circle cx="100" cy="100" r="9" fill="currentColor"/>
+        <g id="spokes">
+          <path d="M100 78V30M100 122v48M78 100H30M122 100h48"/>
+          <path d="M84.4 84.4 50.5 50.5M115.6 115.6l33.9 33.9M84.4 115.6l-33.9 33.9M115.6 84.4l33.9-33.9"/>
+        </g>
+        <g transform="rotate(22.5 100 100)"><use href="#spokes"/></g>
+        <g stroke-width="1.6">
+          <path d="M100 70a30 30 0 0 1 0 0"/>
+          <circle cx="100" cy="46" r="6"/><circle cx="100" cy="154" r="6"/>
+          <circle cx="46" cy="100" r="6"/><circle cx="154" cy="100" r="6"/>
+          <circle cx="61.8" cy="61.8" r="6"/><circle cx="138.2" cy="138.2" r="6"/>
+          <circle cx="61.8" cy="138.2" r="6"/><circle cx="138.2" cy="61.8" r="6"/>
+        </g>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="EIPW 2.0 home">
+    <svg class="brand-wheel"><use href="#wheel"/></svg>
+    <span>EIPW <b>2.0</b></span>
+  </a>
+  <nav class="nav-links" id="navLinks">
+    <a href="#about">About</a>
+    <a href="#details">Details</a>
+    <a href="#cap">CAP</a>
+    <a href="#faq">FAQ</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <a class="btn btn-rust nav-cta" data-link="register" href="#">Register <span aria-hidden="true">↗</span></a>
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="sky-wheel" aria-hidden="true"><svg><use href="#wheel"/></svg></div>
+  <div class="birds" aria-hidden="true">
+    <svg viewBox="0 0 40 16" class="bird b1"><path d="M0 8Q10 0 20 8Q30 0 40 8Q30 4 20 12Q10 4 0 8Z" fill="currentColor"/></svg>
+    <svg viewBox="0 0 40 16" class="bird b2"><path d="M0 8Q10 0 20 8Q30 0 40 8Q30 4 20 12Q10 4 0 8Z" fill="currentColor"/></svg>
+    <svg viewBox="0 0 40 16" class="bird b3"><path d="M0 8Q10 0 20 8Q30 0 40 8Q30 4 20 12Q10 4 0 8Z" fill="currentColor"/></svg>
+  </div>
+
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <p class="kicker reveal">Kronicle, KIIT presents</p>
+      <h1 class="reveal">
+        <span class="h-big">EIPW</span><span class="h-num">2.0</span>
+        <span class="h-sub">East India Pre-Worlds</span>
+      </h1>
+      <p class="hero-tag reveal">From the East, to the world.</p>
+      <ul class="chips reveal">
+        <li>5th – 6th Dec 2026</li>
+        <li>British Parliamentary</li>
+        <li>Online · Zoom &amp; Discord</li>
+      </ul>
+
+      <div class="cta-row reveal">
+        <a class="btn btn-rust" data-link="register" href="#">Reg <span aria-hidden="true">↗</span></a>
+        <a class="btn btn-amber" data-link="iasa" href="#">IA / SA <span aria-hidden="true">↗</span></a>
+        <button class="btn btn-ghost" data-open-schedule type="button">Schedule</button>
+      </div>
+
+      <div class="cd-wrap reveal">
+        <p class="cd-label">Debating begins in</p>
+        <div class="countdown" id="countdown" aria-label="Countdown to EIPW 2.0">
+          <div><b id="cd-d">00</b><span>Days</span></div>
+          <div><b id="cd-h">00</b><span>Hours</span></div>
+          <div><b id="cd-m">00</b><span>Mins</span></div>
+          <div><b id="cd-s">00</b><span>Secs</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-poster reveal">
+      <button class="poster-frame" data-lightbox="assets/eipw-poster.jpeg" aria-label="View EIPW 2.0 poster">
+        <img src="assets/eipw-poster.jpeg" alt="EIPW 2.0 poster: Registrations open, 5th–6th December 2026" width="1000" height="1000">
+      </button>
+      <span class="poster-note">Tap to enlarge</span>
+    </div>
+  </div>
+
+  <!-- Howrah-style bridge + sun -->
+  <div class="skyline" aria-hidden="true">
+    <div class="sun"></div>
+    <svg class="bridge" viewBox="0 0 1200 220" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <pattern id="lattice" width="30" height="60" patternUnits="userSpaceOnUse">
+          <path d="M0 0L15 60L30 0M0 60L15 0L30 60" fill="none" stroke="currentColor" stroke-width="2.4"/>
+        </pattern>
+      </defs>
+      <g color="#3b3b45" fill="currentColor">
+        <!-- cantilever truss -->
+        <path d="M120 150 Q250 40 420 62 L600 80 L780 62 Q950 40 1080 150 L1080 160 L120 160Z" fill="url(#lattice)" stroke="currentColor" stroke-width="3"/>
+        <path d="M120 150 Q250 40 420 62 L600 80 L780 62 Q950 40 1080 150" fill="none" stroke="currentColor" stroke-width="6"/>
+        <rect x="60" y="150" width="1080" height="14"/>
+        <rect x="100" y="150" width="34" height="70"/>
+        <rect x="1066" y="150" width="34" height="70"/>
+        <rect x="560" y="150" width="14" height="70" opacity="0"/>
+      </g>
+    </svg>
+    <div class="river"></div>
+  </div>
+</section>
+
+<!-- Marquee -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>BPD</span><i>✦</i><span>Open · Novice · Schools</span><i>✦</i><span>Online</span><i>✦</i><span>5–6 December 2026</span><i>✦</i><span>From the East, to the world</span><i>✦</i>
+    <span>BPD</span><i>✦</i><span>Open · Novice · Schools</span><i>✦</i><span>Online</span><i>✦</i><span>5–6 December 2026</span><i>✦</i><span>From the East, to the world</span><i>✦</i>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="section about" id="about">
+  <div class="wrap two-col">
+    <div class="reveal">
+      <p class="eyebrow">01 / About</p>
+      <h2>A tradition we <em>come together</em> to keep alive.</h2>
+    </div>
+    <div class="about-copy reveal">
+      <p class="lead">EIPW 2.0 is here, carrying forward a legacy built by East India’s debating community. More than a tournament, it’s a tradition we come together to keep alive.</p>
+      <p>East India Pre-Worlds is organised by <strong>Kronicle</strong>, KIIT’s Official Debating Society, bringing together voices, perspectives, and a shared love for the art of debate. We promise you two days of incredible debates, wonderful people, and memories that are nothing short of <em>koalaty</em> 🐨.</p>
+      <div class="tags"><span>Open</span><span>Novice</span><span>Schools</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- DETAILS -->
+<section class="section details" id="details">
+  <div class="wrap">
+    <div class="det-head">
+      <div>
+        <p class="eyebrow reveal">02 / Tournament details</p>
+        <h2 class="reveal">Everything you need <em>to know.</em></h2>
+      </div>
+      <p class="det-intro reveal">Two days. One format. Debaters from across the East and beyond, in a single online arena.</p>
+    </div>
+
+    <div class="bento">
+      <!-- Dates -->
+      <article class="tile t-dates reveal" style="--i:0">
+        <svg class="t-wheel" aria-hidden="true"><use href="#wheel"/></svg>
+        <span class="t-label"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Dates</span>
+        <div class="date-pair">
+          <div class="day"><b>05</b><span>Sat</span></div>
+          <i class="dash"></i>
+          <div class="day"><b>06</b><span>Sun</span></div>
+        </div>
+        <p class="t-big">December <em>2026</em></p>
+        <p class="t-small">Two full days of rounds, outrounds and finals.</p>
+      </article>
+
+      <!-- Format -->
+      <article class="tile t-format reveal" style="--i:1">
+        <span class="t-label"><svg class="ic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></svg>Format</span>
+        <p class="bpd">BPD</p>
+        <p class="t-small">British Parliamentary Debate</p>
+      </article>
+
+      <!-- Eligibility -->
+      <article class="tile t-elig reveal" style="--i:2">
+        <span class="t-label"><svg class="ic" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 2.7 3 6 3s6-1.500 6-3v-4.500M22 9v6"/></svg>Eligibility</span>
+        <ul class="tracks">
+          <li><i></i>Open</li>
+          <li><i></i>Novice</li>
+          <li><i></i>Schools</li>
+        </ul>
+      </article>
+
+      <!-- Mode -->
+      <article class="tile t-mode reveal" style="--i:3">
+        <span class="t-label"><svg class="ic" viewBox="0 0 24 24"><rect x="2" y="5" width="14" height="14" rx="3"/><path d="M16 10l6-3v10l-6-3z"/></svg>Mode</span>
+        <p class="t-big">Fully <em>online</em></p>
+        <div class="plat"><span><i class="dot"></i>Zoom</span><span><i class="dot d2"></i>Discord</span></div>
+      </article>
+
+      <!-- Adjudicator policy -->
+      <article class="tile t-adj reveal" style="--i:4">
+        <span class="t-label"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3v18M7 21h10M5 7h14"/><path d="M5 7l-3 7a3.500 3.500 0 0 0 6 0zM19 7l-3 7a3.500 3.500 0 0 0 6 0z"/></svg>Adjudicator policy</span>
+        <p class="eq">N <span>=</span> N<span>−</span>2</p>
+        <p class="t-small">Our adjudicator rule for EIPW 2.0.</p>
+      </article>
+
+      <!-- Prize pool -->
+      <article class="tile t-prize reveal" style="--i:5">
+        <div class="prize-ico"><svg viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4M12 13v4M8 21h8M9 17h6v4H9z"/></svg></div>
+        <div>
+          <span class="t-label light">Prize pool</span>
+          <p class="prize" id="prizePool">TBA</p>
+        </div>
+        <p class="prize-note">Something worth debating for. We’ll reveal the full prize pool soon.</p>
+      </article>
+    </div>
+
+    <div class="fee-head reveal">
+      <h3 class="sub">Registration fees</h3>
+      <p>Per speaker / judge</p>
+    </div>
+    <div class="fees">
+      <div class="ticket reveal">
+        <div class="tk-main">
+          <span class="tk-label">Indian participants</span>
+          <div class="tk-price"><small>INR</small>600</div>
+        </div>
+        <div class="tk-stub"><span>per<br>speaker<br>/ judge</span></div>
+      </div>
+      <div class="ticket ticket-alt reveal">
+        <div class="tk-main">
+          <span class="tk-label">International participants</span>
+          <div class="tk-price"><small>USD</small>10</div>
+        </div>
+        <div class="tk-stub"><span>per<br>speaker<br>/ judge</span></div>
+      </div>
+    </div>
+
+    <div class="finale reveal">
+      <svg class="fin-wheel" aria-hidden="true"><use href="#wheel"/></svg>
+      <div class="fin-sun" aria-hidden="true"></div>
+      <svg class="fin-bridge" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 120V84h90Q250 12 420 30L600 44 780 30Q950 12 1110 84H1200V120Z" fill="#575761"/>
+      </svg>
+
+      <div class="fin-top">
+        <p class="eyebrow light">Your move</p>
+        <h3>Ready to <em>debate?</em></h3>
+        <p class="fin-sub">Pick your path into EIPW 2.0 — 5th &amp; 6th December, online.</p>
+      </div>
+
+      <div class="paths">
+        <a class="path p-reg" data-link="register" href="#">
+          <span class="p-num">01</span>
+          <span class="p-title">Register</span>
+          <span class="p-desc">Enter as a speaker or judge with your team.</span>
+          <span class="p-go">Reg <i aria-hidden="true">↗</i></span>
+        </a>
+        <a class="path p-ia" data-link="iasa" href="#">
+          <span class="p-num">02</span>
+          <span class="p-title">IA / SA</span>
+          <span class="p-desc">Apply as an independent adjudicator or speaker.</span>
+          <span class="p-go">Apply <i aria-hidden="true">↗</i></span>
+        </a>
+        <button class="path p-sch" data-open-schedule type="button">
+          <span class="p-num">03</span>
+          <span class="p-title">Schedule</span>
+          <span class="p-desc">See how the two days will unfold.</span>
+          <span class="p-go">View <i aria-hidden="true">→</i></span>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAP -->
+<section class="section cap" id="cap">
+  <span class="cap-bgword" aria-hidden="true">CAP</span>
+  <svg class="cap-wheel" aria-hidden="true"><use href="#wheel"/></svg>
+  <div class="wrap">
+    <div class="cap-head">
+      <div>
+        <p class="eyebrow light reveal">03 / The panel</p>
+        <h2 class="reveal">Chief <em>Adjudicators.</em></h2>
+      </div>
+      <p class="cap-intro reveal">The minds who will shape the motions, the standards and the finals of EIPW 2.0.</p>
+    </div>
+    <div class="cap-stage" id="capGrid"></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section faq" id="faq">
+  <div class="wrap narrow">
+    <p class="eyebrow reveal">04 / FAQ</p>
+    <h2 class="reveal">Quick <em>answers.</em></h2>
+    <div class="acc">
+      <details class="reveal"><summary>What format is EIPW 2.0?</summary><p>British Parliamentary Debate (BPD).</p></details>
+      <details class="reveal"><summary>Who can participate?</summary><p>There are Open, Novice and Schools divisions. Registration is per speaker and per judge.</p></details>
+      <details class="reveal"><summary>Where does it take place?</summary><p>Fully online, on Zoom and Discord, on 5th and 6th December 2026.</p></details>
+      <details class="reveal"><summary>How much does it cost?</summary><p>INR 600 per speaker/judge for Indian participants, and USD 10 per speaker/judge for international participants.</p></details>
+      <details class="reveal"><summary>What is the adjudicator policy?</summary><p>EIPW 2.0 follows an N = N − 2 adjudicator policy. Details will be shared along with registration.</p></details>
+      <details class="reveal"><summary>What is the prize pool?</summary><p>To be announced. Keep an eye on this page and our socials.</p></details>
+      <details class="reveal"><summary>Who do I contact with questions?</summary><p>Reach any of the convenors listed in the Contact section below, on call or WhatsApp.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section contact" id="contact">
+  <div class="wrap">
+    <p class="eyebrow light reveal">05 / Contact</p>
+    <h2 class="reveal">Questions? <em>Talk to us.</em></h2>
+    <div class="grid contacts" id="contactGrid"></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap foot-in">
+    <div class="brand foot-brand">
+      <svg class="brand-wheel"><use href="#wheel"/></svg>
+      <span>EIPW <b>2.0</b></span>
+    </div>
+    <p class="foot-tag">From the East, to the world. · <em>Kronicle, KIIT · per virtutem veritas</em></p>
+    <p class="foot-copy"><a data-link="instagram" href="#" target="_blank" rel="noopener">Instagram ↗</a> · © 2026 East India Pre-Worlds</p>
+  </div>
+</footer>
+
+<!-- Schedule modal -->
+<div class="modal" id="scheduleModal" role="dialog" aria-modal="true" aria-labelledby="schedTitle" hidden>
+  <div class="modal-card sch-card">
+    <button class="modal-x" data-close aria-label="Close">×</button>
+    <div class="sch-hero">
+      <svg class="sch-wheel" aria-hidden="true"><use href="#wheel"/></svg>
+      <p class="eyebrow">5th – 6th December 2026 · Online</p>
+      <h2 id="schedTitle">Schedule</h2>
+      <p class="sch-sub">Two days of BPD, from the first round to the final.</p>
+    </div>
+    <div class="sch-tabs" id="schedTabs" role="tablist" aria-label="Choose a day"></div>
+    <div class="sch-body" id="schedBody" role="tabpanel"></div>
+    <div class="sch-foot" id="schedFoot"></div>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div class="modal lightbox" id="lightbox" role="dialog" aria-modal="true" hidden>
+  <button class="modal-x" data-close aria-label="Close">×</button>
+  <img id="lightboxImg" alt="">
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
