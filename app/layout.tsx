@@ -9,7 +9,8 @@ const serif = Fraunces({ subsets: ["latin"], style: ["normal", "italic"], variab
 const body = DM_Sans({ subsets: ["latin"], variable: "--font-body", display: "swap" });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("http://localhost:5173"),
+  // Absolute base for og:image etc. Override with NEXT_PUBLIC_SITE_URL once there's a custom domain.
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? (process.env.VERCEL ? "https://eipw2.vercel.app" : "http://localhost:5173")),
   title: "EIPW 2.0 | East India Pre-Worlds 2026",
   description:
     "East India Pre-Worlds 2.0 — an online BPD tournament by Kronicle, KIIT. 5th–6th December 2026. Open, Novice & Schools.",
@@ -17,10 +18,10 @@ export const metadata: Metadata = {
   openGraph: {
     title: "EIPW 2.0 | East India Pre-Worlds",
     description: "From the East, to the world. 5th–6th December 2026 · Online BPD.",
-    images: [{ url: "/assets/eipw-poster.jpeg", width: 1000, height: 1000, alt: "EIPW 2.0 poster" }],
     type: "website",
   },
-  twitter: { card: "summary_large_image", title: "EIPW 2.0 | East India Pre-Worlds", images: ["/assets/eipw-poster.jpeg"] },
+  // og:image comes from app/opengraph-image.tsx
+  twitter: { card: "summary_large_image", title: "EIPW 2.0 | East India Pre-Worlds" },
   appleWebApp: { capable: true, title: "EIPW 2.0", statusBarStyle: "default" },
 };
 
