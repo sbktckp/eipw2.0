@@ -17,6 +17,12 @@ export type Convenor = { name: string; role: string; phone: string };
 export type FaqCategory = "Basics" | "Registration" | "Rules";
 export type Faq = { cat: FaqCategory; q: string; a: string };
 
+const row = (title: string, gmt: string, ist: string, sgt: string): ScheduleItem => ({
+  time: `${ist} IST`,
+  title,
+  note: `GMT ${gmt} · GMT+8 ${sgt}`,
+});
+
 export const siteConfig = {
   name: "EIPW 2.0",
   fullName: "East India Pre-Worlds 2.0",
@@ -39,9 +45,53 @@ export const siteConfig = {
 
   prizePool: "TBA",
 
-  // Schedule — leave empty to show the "drops soon" state. Example:
-  // [{ day: "Day 1", date: "Sat · 5 Dec", items: [{ time: "09:00 IST", title: "Opening" }] }]
-  schedule: [] as ScheduleDay[],
+  // Schedule. Each row is row(title, GMT, IST, GMT+8); IST is the main time, the others show as a note.
+  schedule: [
+    {
+      num: "00",
+      day: "Friday",
+      date: "4 December",
+      items: [
+        row("Briefings", "13:30 - 14:30", "19:00 - 20:00", "21:30 - 22:30"),
+      ],
+    },
+    {
+      num: "01",
+      day: "Saturday",
+      date: "5 December",
+      items: [
+        row("Check-ins", "2:00 - 3:00", "7:30 - 8:30", "10:00 - 11:00"),
+        row("R1 draws & motion", "3:30", "9:00", "11:30"),
+        row("Round 1", "3:45 - 5:30", "9:15 - 11:00", "11:45 - 13:30"),
+        row("R2 draws & motion", "5:45", "11:15", "13:45"),
+        row("Round 2", "6:00 - 7:45", "11:30 - 13:15", "14:00 - 15:45"),
+        row("Lunch break", "8:00 - 9:00", "13:30 - 14:30", "16:00 - 17:00"),
+        row("R3 draws & motion", "9:15", "14:45", "17:15"),
+        row("Round 3", "9:30 - 11:15", "15:00 - 16:45", "17:30 - 19:15"),
+        row("R4 draws & motion", "11:30", "17:00", "19:30"),
+        row("Round 4 (closed)", "11:45 - 13:30", "17:15 - 19:00", "19:45 - 21:30"),
+      ],
+    },
+    {
+      num: "02",
+      day: "Sunday",
+      date: "6 December",
+      items: [
+        row("Check-ins", "2:30 - 3:15", "8:00 - 8:45", "10:30 - 11:15"),
+        row("R5 draws & motion", "3:30", "9:00", "11:30"),
+        row("Round 5", "3:45 - 5:30", "9:15 - 11:00", "11:45 - 13:30"),
+        row("Break ceremony", "5:30 - 6:15", "11:00 - 11:45", "13:30 - 14:15"),
+        row("OR1 draws & motion", "6:30", "12:00", "14:30"),
+        row("OR1", "6:45 - 8:15", "12:15 - 13:45", "14:45 - 16:15"),
+        row("Lunch", "8:15 - 9:15", "13:45 - 14:45", "16:15 - 17:15"),
+        row("OR2 draws & motion", "9:30", "15:00", "17:30"),
+        row("OR2", "9:45 - 11:15", "15:15 - 16:45", "17:45 - 19:15"),
+        row("OR3 draws & motion", "11:30", "17:00", "19:30"),
+        row("OR3", "11:45 - 13:15", "17:15 - 18:45", "19:45 - 21:15"),
+        row("Closing ceremony", "13:30 - 14:30", "19:00 - 20:00", "21:30 - 22:30"),
+      ],
+    },
+  ] as ScheduleDay[],
 
   caps: [
     {

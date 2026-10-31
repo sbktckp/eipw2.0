@@ -102,7 +102,7 @@ export default function ScheduleModal({ open, onClose }: Props) {
 
         <div className="sch-foot">
           {hasSchedule ? (
-            <p>All times in IST unless stated otherwise.</p>
+            <p>Main times are in IST; GMT and GMT+8 are shown under each item.</p>
           ) : (
             <>
               <p>

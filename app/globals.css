@@ -88,6 +88,7 @@ h2 em { color: var(--rust); font-weight: 400; }
 .nav.open { background: transparent; box-shadow: none; }
 .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--f-display); font-size: 1.3rem; color: var(--ink); min-height: 44px; }
 .brand b { color: var(--rust); font-weight: 400; }
+.brand-logo { width: 36px; height: 36px; border-radius: 8px; display: block; }
 .brand-wheel { width: 34px; height: 34px; color: var(--ink); }
 .nav-links, .nav-cta { display: none; }
 .burger { position: relative; width: 48px; height: 48px; border: 0; background: none; cursor: pointer; }

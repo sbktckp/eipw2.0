@@ -13,7 +13,7 @@ export default function Contact() {
           <h2>
             Questions? <em>Talk to us.</em>
           </h2>
-          <p className="ct-sub">Our convenors are a call or a WhatsApp away. Tap to reach them instantly.</p>
+          <p className="ct-sub">Our convenors are a WhatsApp message away. Tap to reach them instantly.</p>
         </Reveal>
 
         <div className="ct-grid">

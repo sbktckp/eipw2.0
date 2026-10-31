@@ -59,7 +59,8 @@ export default function Nav() {
     <>
       <header className={`nav${scrolled ? " scrolled" : ""}${open ? " open" : ""}`}>
         <a className="brand" href="#top" aria-label="EIPW 2.0 home" onClick={close}>
-          <Wheel className="brand-wheel" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="brand-logo" src="/logo.png" alt="" width={36} height={36} />
           <span>
             EIPW <b>2.0</b>
           </span>

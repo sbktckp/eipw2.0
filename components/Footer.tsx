@@ -89,11 +89,6 @@ export default function Footer() {
               <h4>Reach us</h4>
               <ul>
                 <li>
-                  <a className="foot-link" href={`tel:+${leadDigits}`}>
-                    Call {lead.name} <i aria-hidden="true">☎</i>
-                  </a>
-                </li>
-                <li>
                   <a className="foot-link" href={`https://wa.me/${leadDigits}`} target="_blank" rel="noopener noreferrer">
                     WhatsApp <i aria-hidden="true">↗</i>
                   </a>

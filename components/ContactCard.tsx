@@ -30,14 +30,11 @@ export default function ContactCard({ person, lead }: { person: Convenor; lead?:
         </div>
       </div>
 
-      <a className="p-phone" href={`tel:+${num}`}>
+      <span className="p-phone">
         {person.phone}
-      </a>
+      </span>
 
       <div className="acts">
-        <a className="btn btn-call" href={`tel:+${num}`}>
-          Call
-        </a>
         <a
           className="btn btn-wa"
           href={`https://wa.me/${num}?text=${encodeURIComponent("Hi! I have a question about EIPW 2.0.")}`}
