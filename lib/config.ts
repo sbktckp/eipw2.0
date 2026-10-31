@@ -20,7 +20,7 @@ export type ScheduleItem = {
   times: { ist: string; gmt: string; sgt: string };
 };
 export type ScheduleDay = { num?: string; day: string; date?: string; items: ScheduleItem[] };
-export type Convenor = { name: string; role: string; phone: string };
+export type Convenor = { name: string; role: string; phone: string; photo?: string };
 export type FaqCategory = "Basics" | "Registration" | "Rules";
 export type Faq = { cat: FaqCategory; q: string; a: string };
 
@@ -129,7 +129,7 @@ export const siteConfig = {
   ] as Cap[],
 
   contacts: [
-    { name: "Rajat", role: "Convenor", phone: "+91 90632 00395" },
+    { name: "Rajat", role: "Convenor", phone: "+91 90632 00395", photo: "/assets/rajat.jpg" },
     { name: "Alitiya", role: "Co-Convenor", phone: "+91 91473 88235" },
     { name: "Ayetri", role: "Co-Convenor", phone: "+91 63674 63650" },
     { name: "Debarghya", role: "Co-Convenor", phone: "+91 62896 27738" },

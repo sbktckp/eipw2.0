@@ -473,6 +473,7 @@ body.menu-open .dock, body.modal-open .dock { transform: translateY(140%); opaci
 .p-head { display: flex; align-items: center; gap: 14px; }
 .avatar { position: relative; flex: none; display: grid; place-items: center; width: 60px; height: 60px; }
 .avatar svg { position: absolute; inset: 0; width: 100%; height: 100%; color: rgba(255,191,70,.7); animation: spin 40s linear infinite; }
+.avatar-photo { position: relative; width: 42px; height: 42px; border-radius: 50%; object-fit: cover; border: 2px solid var(--amber); }
 .avatar b { position: relative; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; font-family: var(--f-display); font-weight: 400; font-size: 1.2rem; color: var(--ink); background: var(--amber); }
 .p-role { font-size: .68rem; letter-spacing: .18em; text-transform: uppercase; color: var(--amber); font-weight: 700; }
 .person h3 { font-family: var(--f-serif); font-weight: 600; font-size: 1.7rem; line-height: 1.1; }

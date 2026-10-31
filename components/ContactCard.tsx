@@ -22,7 +22,12 @@ export default function ContactCard({ person, lead }: { person: Convenor; lead?:
       <div className="p-head">
         <div className="avatar" aria-hidden="true">
           <Wheel />
-          <b>{person.name[0]}</b>
+          {person.photo ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img className="avatar-photo" src={person.photo} alt="" width={40} height={40} />
+          ) : (
+            <b>{person.name[0]}</b>
+          )}
         </div>
         <div>
           <span className="p-role">{person.role}</span>
