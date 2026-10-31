@@ -3,7 +3,7 @@
 //  "#" links and "TBA" values are placeholders waiting on info.
 // ============================================================
 
-export type LinkKey = "register" | "iasa" | "instagram";
+export type LinkKey = "register" | "iasa" | "instagram" | "facebook" | "youtube";
 export type Cap = {
   label: string;
   tba?: boolean;
@@ -57,6 +57,8 @@ export const siteConfig = {
     register: "https://forms.gle/zw5qFtpCqUsb4pM67", // Reg button (registration form)
     iasa: "https://forms.gle/kzHGN7dEfGgfqz3j7", // IA / SA application form
     instagram: "https://www.instagram.com/kronicle_official/",
+    facebook: "https://www.facebook.com/share/1Ejc7aBEDk/",
+    youtube: "https://youtube.com/@kroniclekiituniversity6670",
   } satisfies Record<LinkKey, string>,
 
   fees: {
