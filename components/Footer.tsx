@@ -98,6 +98,16 @@ export default function Footer() {
                     {siteConfig.instagramHandle} <i aria-hidden="true">↗</i>
                   </a>
                 </li>
+                <li>
+                  <a className="foot-link" href={siteConfig.links.facebook} target="_blank" rel="noopener noreferrer">
+                    Facebook <i aria-hidden="true">↗</i>
+                  </a>
+                </li>
+                <li>
+                  <a className="foot-link" href={siteConfig.links.youtube} target="_blank" rel="noopener noreferrer">
+                    YouTube <i aria-hidden="true">↗</i>
+                  </a>
+                </li>
               </ul>
             </div>
           </div>
