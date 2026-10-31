@@ -1,4 +1,3 @@
-import type { CSSProperties } from "react";
 import Image from "next/image";
 import { siteConfig } from "@/lib/config";
 import LightboxButton from "./LightboxButton";
@@ -72,19 +71,6 @@ export default function Cap() {
                     <span className="n2">{cap.last}</span>
                   </h3>
                   <p className="cap-role">Chief Adjudicator Panel · EIPW 2.0</p>
-                  {cap.highlights && (
-                    <>
-                      <p className="cap-sub">Highlights</p>
-                      <ul className="hl">
-                        {cap.highlights.map((h, i) => (
-                          <li key={h.role + h.event} style={{ "--i": i } as CSSProperties}>
-                            <b>{h.role}</b>
-                            <span>{h.event}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </>
-                  )}
                 </div>
               </Reveal>
             );

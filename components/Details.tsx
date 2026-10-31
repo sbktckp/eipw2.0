@@ -2,10 +2,8 @@ import type { CSSProperties } from "react";
 import { siteConfig } from "@/lib/config";
 import ActionLink from "./ActionLink";
 import CountUp from "./CountUp";
-import FeeCalculator from "./FeeCalculator";
 import IasaSpotlight from "./IasaSpotlight";
 import Reveal from "./Reveal";
-import SaveTheDate from "./SaveTheDate";
 import ScheduleButton from "./ScheduleButton";
 import Wheel from "./Wheel";
 
@@ -183,11 +181,6 @@ export default function Details() {
             </div>
           </Reveal>
         </div>
-
-        <Reveal className="tools">
-          <FeeCalculator />
-          <SaveTheDate />
-        </Reveal>
 
         <IasaSpotlight />
 

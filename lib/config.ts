@@ -4,14 +4,12 @@
 // ============================================================
 
 export type LinkKey = "register" | "iasa" | "instagram";
-export type Highlight = { role: string; event: string };
 export type Cap = {
   label: string;
   tba?: boolean;
   first?: string;
   last?: string;
   poster?: string;
-  highlights?: Highlight[];
 };
 export type ScheduleItem = { time: string; title: string; note?: string };
 export type ScheduleDay = { num?: string; day: string; date?: string; items: ScheduleItem[] };
@@ -34,8 +32,6 @@ export const siteConfig = {
     india: { currency: "INR", amount: 600 },
     intl: { currency: "USD", amount: 10 },
   },
-  // All-day event, end date exclusive (iCalendar / Google Calendar convention).
-  eventDates: { start: "20261205", endExclusive: "20261207" },
   instagramHandle: "@kronicle_official",
 
   // Countdown target (IST). The time of day is a guess — change as needed.
@@ -52,16 +48,7 @@ export const siteConfig = {
       label: "CAP #1",
       first: "Vansh",
       last: "Chadha",
-      poster: "/assets/cap-vansh.jpeg",
-      highlights: [
-        { role: "DCA", event: "Wollongong Australs 2026" },
-        { role: "DCA", event: "Guangzhou UADC 2025" },
-        { role: "Grand Finalist", event: "Kuantan ABP 2025" },
-        { role: "Semi Finalist", event: "Krabi ABP 2024" },
-        { role: "ESL Quarter Finalist", event: "Sofia WUDC 2026" },
-        { role: "EFL Finals Chair", event: "Hanoi ABP 2026" },
-        { role: "ESL Semi Judge", event: "Dutch EUDC 2026" },
-      ],
+      poster: "/assets/cap-vansh.jpeg", // credentials are on the poster itself
     },
     { label: "CAP #2", tba: true },
   ] as Cap[],
