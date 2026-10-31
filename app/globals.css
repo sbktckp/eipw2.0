@@ -841,3 +841,19 @@ h2 em { padding-bottom: .04em; background: linear-gradient(currentColor, current
 .p-copy { width: 46px; }
 .p-head { gap: 10px; }
 .person { padding-left: 16px; padding-right: 16px; }
+/* ---- toned down: subtle contact cards ---- */
+.person::before { background: radial-gradient(240px circle at var(--sx) var(--sy), rgba(255,255,255,.09), transparent 70%); }
+.person::after { -webkit-text-stroke: 1.5px rgba(255,255,255,.06); }
+.person:hover::after { transform: none; -webkit-text-stroke-color: rgba(255,255,255,.1); }
+.person.is-lead { background: rgba(255,191,70,.1); box-shadow: none; }
+.avatar::before { background: none; border: 2px solid rgba(255,191,70,.75); inset: 6px; animation: none; filter: none; }
+.person:hover .avatar::before { animation: none; filter: none; border-color: var(--amber); }
+.avatar svg { opacity: .3; }
+.avatar-photo { border: 0; width: 56px; height: 56px; }
+.person:hover .avatar-photo { transform: none; }
+.avatar b { border: 0; width: 56px; height: 56px; }
+.person h3 { background: none; color: #fff; -webkit-background-clip: border-box; background-clip: border-box; }
+.p-role { background: none; padding: 0; }
+.p-wa { box-shadow: none; }
+.p-wa::after, .wa-ping { display: none; }
+@media (hover: hover) { .p-wa:hover svg { animation: none; } .p-wa:hover { background: #2fdc72; } }
