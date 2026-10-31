@@ -131,7 +131,7 @@ export const siteConfig = {
   contacts: [
     { name: "Rajat", role: "Convenor", phone: "+91 90632 00395", photo: "/assets/rajat.jpg" },
     { name: "Alitiya", role: "Co-Convenor", phone: "+91 91473 88235", photo: "/assets/alitiya.jpg" },
-    { name: "Ayetri", role: "Co-Convenor", phone: "+91 63674 63650" },
+    { name: "Ayetri", role: "Co-Convenor", phone: "+91 63674 63650", photo: "/assets/ayetri.jpg" },
     { name: "Debarghya", role: "Co-Convenor", phone: "+91 62896 27738" },
   ] as Convenor[],
 
