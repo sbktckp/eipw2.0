@@ -11,16 +11,41 @@ export type Cap = {
   last?: string;
   poster?: string;
 };
-export type ScheduleItem = { time: string; title: string; note?: string };
+export type ScheduleKind = "checkin" | "draws" | "round" | "break" | "ceremony";
+export type ScheduleItem = {
+  title: string;
+  kind: ScheduleKind;
+  closed?: boolean;
+  /** Start/end as "HH:MM" or "HH:MM – HH:MM", per timezone. */
+  times: { ist: string; gmt: string; sgt: string };
+};
 export type ScheduleDay = { num?: string; day: string; date?: string; items: ScheduleItem[] };
 export type Convenor = { name: string; role: string; phone: string };
 export type FaqCategory = "Basics" | "Registration" | "Rules";
 export type Faq = { cat: FaqCategory; q: string; a: string };
 
+const fmt = (t: string) =>
+  t
+    .split("-")
+    .map((p) => p.trim().replace(/^(\d):/, "0$1:"))
+    .join(" – ");
+
+const kindOf = (title: string): ScheduleKind =>
+  /draws/i.test(title)
+    ? "draws"
+    : /check/i.test(title)
+      ? "checkin"
+      : /lunch/i.test(title)
+        ? "break"
+        : /ceremony|briefing/i.test(title)
+          ? "ceremony"
+          : "round";
+
 const row = (title: string, gmt: string, ist: string, sgt: string): ScheduleItem => ({
-  time: `${ist} IST`,
-  title,
-  note: `GMT ${gmt} · GMT+8 ${sgt}`,
+  title: title.replace(/ \(closed\)/i, ""),
+  kind: kindOf(title),
+  closed: /\(closed\)/i.test(title) || undefined,
+  times: { ist: fmt(ist), gmt: fmt(gmt), sgt: fmt(sgt) },
 });
 
 export const siteConfig = {
@@ -45,7 +70,7 @@ export const siteConfig = {
 
   prizePool: "TBA",
 
-  // Schedule. Each row is row(title, GMT, IST, GMT+8); IST is the main time, the others show as a note.
+  // Schedule. Each row is row(title, GMT, IST, GMT+8). Add "(closed)" to a title to tag a closed round.
   schedule: [
     {
       num: "00",
