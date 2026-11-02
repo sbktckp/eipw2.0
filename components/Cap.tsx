@@ -68,7 +68,7 @@ export default function Cap() {
                   <span className="cap-chip">{cap.label}</span>
                   <h3 className="cap-name">
                     <span className="n1">{cap.first}</span>
-                    <span className="n2">{cap.last}</span>
+                    {cap.last && <span className="n2">{cap.last}</span>}
                   </h3>
                   <p className="cap-role">Chief Adjudicator Panel · EIPW 2.0</p>
                 </div>
