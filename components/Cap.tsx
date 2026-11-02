@@ -67,7 +67,12 @@ export default function Cap() {
                 <div className="cap-info">
                   <span className="cap-chip">{cap.label}</span>
                   <h3 className="cap-name">
-                    <span className="n1">{cap.first}</span>
+                    <span
+                      className="n1"
+                      style={{ "--len": Math.max(5, cap.first?.length ?? 5) } as React.CSSProperties}
+                    >
+                      {cap.first}
+                    </span>
                     {cap.last && <span className="n2">{cap.last}</span>}
                   </h3>
                   <p className="cap-role">Chief Adjudicator Panel · EIPW 2.0</p>
