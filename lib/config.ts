@@ -132,6 +132,11 @@ export const siteConfig = {
       first: "Rushdoon",
       poster: "/assets/cap-rushdoon.jpeg", // credentials are on the poster itself
     },
+    {
+      label: "CAP #3",
+      first: "Mauricio",
+      poster: "/assets/cap-mauricio.png", // credentials are on the poster itself
+    },
   ] as Cap[],
 
   contacts: [
@@ -176,7 +181,7 @@ export const siteConfig = {
     {
       cat: "Rules",
       q: "Who is on the Chief Adjudicator Panel?",
-      a: "Vansh Chadha is CAP #1 and Rushdoon is CAP #2.",
+      a: "Vansh Chadha is CAP #1, Rushdoon is CAP #2 and Mauricio is CAP #3.",
     },
   ] as Faq[],
 };
