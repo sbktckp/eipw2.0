@@ -866,3 +866,5 @@ h2 em { padding-bottom: .04em; background: linear-gradient(currentColor, current
 @media (hover: hover) { .soc:hover { transform: translateY(-2px); background: rgba(255,255,255,.2); } .soc-ig:hover { background: #ffc95e; } }
 @media (max-width: 420px) { .soc span { display: none; } }
 @media (min-width: 720px) { .soc-row { flex: none; grid-template-columns: repeat(3, auto); margin-left: auto; } .soc { padding: 0 18px; } }
+.waiver { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 22px; margin: 22px auto 0; padding: 14px 22px; max-width: 640px; border-radius: 999px; border: 1.5px dashed var(--rust); font-weight: 600; text-align: center; }
+.waiver strong { text-transform: uppercase; letter-spacing: .08em; color: var(--rust); }

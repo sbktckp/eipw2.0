@@ -137,7 +137,7 @@ export default function Details() {
               <span className="t-label light">Prize pool</span>
               <p className="prize">{siteConfig.prizePool}</p>
             </div>
-            <p className="prize-note">We’re returning with an even bigger prize pool. The full details will be revealed soon.</p>
+            <p className="prize-note">Prizes across the Open, Novice and Schools divisions. For international participants, prizes follow the then currency conversion rates.</p>
           </Reveal>
         </div>
 
@@ -181,6 +181,12 @@ export default function Details() {
             </div>
           </Reveal>
         </div>
+
+        <Reveal className="waiver">
+          <strong>WGSM waiver</strong>
+          <span>INR {siteConfig.waiver.team} / team</span>
+          <span>INR {siteConfig.waiver.judge} / judge</span>
+        </Reveal>
 
         <IasaSpotlight />
 

@@ -54,7 +54,7 @@ export const siteConfig = {
 
   // A "#" link shows a "coming soon" toast instead of navigating.
   links: {
-    register: "https://forms.gle/zw5qFtpCqUsb4pM67", // Reg button (registration form)
+    register: "https://forms.gle/yvnDDZTXPvez8A2z8", // Reg button (registration form)
     iasa: "https://forms.gle/kzHGN7dEfGgfqz3j7", // IA / SA application form
     instagram: "https://www.instagram.com/kronicle_official/",
     facebook: "https://www.facebook.com/share/1Ejc7aBEDk/",
@@ -70,7 +70,10 @@ export const siteConfig = {
   // Countdown target (IST). The time of day is a guess — change as needed.
   eventStart: "2026-12-05T09:00:00+05:30",
 
-  prizePool: "TBA",
+  prizePool: "INR 65,000",
+
+  // WGSM waiver (per team / per judge).
+  waiver: { team: 1000, judge: 500 },
 
   // Schedule. Each row is row(title, GMT, IST, GMT+8). Add "(closed)" to a title to tag a closed round.
   schedule: [
@@ -171,12 +174,17 @@ export const siteConfig = {
     {
       cat: "Registration",
       q: "What is the prize pool?",
-      a: "To be announced. Keep an eye on this page and on Kronicle’s Instagram.",
+      a: "A collective INR 65,000 across the Open, Novice and Schools divisions. For international participants, prizes follow the currency conversion rates at the time.",
+    },
+    {
+      cat: "Registration",
+      q: "Is there a WGSM waiver?",
+      a: "Yes — INR 1000 per team and INR 500 per judge.",
     },
     {
       cat: "Rules",
       q: "What is the adjudicator policy?",
-      a: "EIPW 2.0 follows an N = N − 2 adjudicator policy. Details will be shared along with registration.",
+      a: "EIPW 2.0 follows an N = N − 2 adjudicator policy.",
     },
     {
       cat: "Rules",
