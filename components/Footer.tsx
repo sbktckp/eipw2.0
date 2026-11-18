@@ -5,11 +5,11 @@ import ScheduleButton from "./ScheduleButton";
 import Wheel from "./Wheel";
 
 const explore = [
-  ["About", "#about"],
-  ["Details", "#details"],
-  ["Chief Adjudicators", "#cap"],
-  ["FAQ", "#faq"],
-  ["Contact", "#contact"],
+  ["About", "/#about"],
+  ["Details", "/#details"],
+  ["Chief Adjudicators", "/#cap"],
+  ["FAQ", "/#faq"],
+  ["Contact", "/#contact"],
 ] as const;
 
 export default function Footer() {
