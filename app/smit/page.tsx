@@ -1,4 +1,4 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import "./smit.css";
@@ -39,9 +39,9 @@ export const metadata: Metadata = {
     siteName: "EIPW 2.0",
     firstName: "Smit",
     lastName: "Patil",
-    images: [{ url: "/assets/smit.jpg", width: 900, height: 1100, alt: "Smit Bharat Patil speaking at a podium" }],
+    images: [{ url: "/assets/smit-portrait.jpg", width: 700, height: 700, alt: "Smit Bharat Patil" }],
   },
-  twitter: { card: "summary_large_image", title: TITLE, description: DESC, images: ["/assets/smit.jpg"] },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESC, images: ["/assets/smit-portrait.jpg"] },
 };
 
 const sameAs = [
@@ -73,7 +73,7 @@ const jsonLd = {
       name: NAME,
       givenName: "Smit",
       familyName: "Patil",
-      image: "https://eipw.online/assets/smit.jpg",
+      image: "https://eipw.online/assets/smit-portrait.jpg",
       url: "https://eipw.online/smit",
       jobTitle: "Debater and Tech Lead, Kronicle",
       description: DESC,
@@ -121,7 +121,7 @@ export default function SmitPage() {
         </nav>
 
         <header className="sx-head">
-          <Image className="sx-photo" src="/assets/smit-face.jpg" alt="Smit Bharat Patil speaking at a podium" width={600} height={600} priority sizes="150px" />
+          <Image className="sx-photo" src="/assets/smit-portrait.jpg" alt="Smit Bharat Patil" width={700} height={700} priority sizes="170px" />
           <div>
             <h1>Smit Bharat Patil</h1>
             <p className="sx-role">PM in general. 1st Prop in APD, Opening Gov in BPD.</p>
