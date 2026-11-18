@@ -121,7 +121,7 @@ export default function SmitPage() {
         </nav>
 
         <header className="sx-head">
-          <Image className="sx-photo" src="/assets/smit.jpg" alt="Smit Bharat Patil speaking at a podium" width={900} height={1100} priority sizes="160px" />
+          <Image className="sx-photo" src="/assets/smit-face.jpg" alt="Smit Bharat Patil speaking at a podium" width={600} height={600} priority sizes="150px" />
           <div>
             <h1>Smit Bharat Patil</h1>
             <p className="sx-role">PM in general. 1st Prop in APD, Opening Gov in BPD.</p>
