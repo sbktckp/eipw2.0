@@ -878,3 +878,17 @@ h2 em { padding-bottom: .04em; background: linear-gradient(currentColor, current
 .prize-fx { grid-column: 1 / -1; font-size: .9rem; opacity: .8; text-align: center; }
 .team-btns { display: flex; flex-wrap: wrap; gap: 12px; }
 .team-btns .btn { flex: 1 1 140px; }
+
+/* Footer credit + /smit page */
+.foot-credit { margin-top: 4px; font-size: .9rem; }
+.foot-credit a { text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
+.smit { min-height: 100vh; display: grid; place-items: center; padding: 48px 16px; }
+.smit-card { width: min(680px, 100%); padding: clamp(24px, 6vw, 48px); border-radius: 28px; background: #fff; border: 1.5px solid rgba(167,55,27,.28); box-shadow: 0 18px 36px -26px rgba(167,55,27,.6); }
+.smit-card h1 { margin: 8px 0; font-family: var(--f-serif); font-weight: 600; font-size: clamp(2.2rem, 9vw, 3.6rem); line-height: 1.05; }
+.smit-card h1 em { color: var(--rust); font-weight: 400; }
+.smit-card h2 { margin: 26px 0 8px; font-family: var(--f-serif); font-size: 1.3rem; color: var(--rust); }
+.smit-card p, .smit-card li { color: var(--slate); }
+.smit-card ul { padding-left: 18px; list-style: disc; }
+.smit-card a:not(.btn) { color: var(--rust); text-decoration: underline; text-underline-offset: 3px; }
+.smit-lead { font-size: 1.15rem; }
+.smit-card .btn { margin-top: 28px; display: inline-block; }

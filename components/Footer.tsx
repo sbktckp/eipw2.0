@@ -121,7 +121,15 @@ export default function Footer() {
         </ul>
 
         <div className="foot-bottom">
-          <p>© 2026 East India Pre-Worlds · Kronicle, KIIT</p>
+          <div>
+            <p>© 2026 East India Pre-Worlds · Kronicle, KIIT</p>
+            <p className="foot-credit">
+              Made with <span aria-label="love">♥</span> by{" "}
+              <a href="/smit" className="foot-link">
+                Smit Bharat Patil
+              </a>
+            </p>
+          </div>
           <BackToTop />
         </div>
       </div>
