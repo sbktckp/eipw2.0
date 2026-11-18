@@ -142,8 +142,8 @@ export default function SmitPage() {
               Debating Society of KIIT University, Bhubaneswar.
             </p>
             <div className="sx-cta">
-              <a className="sx-btn p" href="https://examlytics.in/smit" target="_blank" rel="noopener">
-                See my full profile ↗
+              <a className="sx-btn p" href="https://smit.website" target="_blank" rel="me noopener">
+                Visit smit.website ↗
               </a>
               <a className="sx-btn g" href="https://www.linkedin.com/in/sbktckp" target="_blank" rel="me noopener">
                 LinkedIn
@@ -156,8 +156,8 @@ export default function SmitPage() {
 
           <figure className="sx-photo" data-tilt>
             <div className="sx-ring" aria-hidden="true" />
-            <Image src="/assets/smit.jpg" alt="Smit Bharat Patil speaking at the KIIT International Model United Nations" width={900} height={1100} priority sizes="(max-width: 860px) 80vw, 420px" />
-            <figcaption>Smit Bharat Patil · KIIT MUN 2025</figcaption>
+            <Image src="/assets/smit.jpg" alt="Smit Bharat Patil speaking at a podium" width={900} height={1100} priority sizes="(max-width: 860px) 80vw, 420px" />
+            <figcaption>Smit Bharat Patil</figcaption>
             <span className="sx-float f1">Next.js</span>
             <span className="sx-float f2">Examlytics</span>
             <span className="sx-float f3">EIPW 2.0</span>
@@ -265,3 +265,5 @@ export default function SmitPage() {
     </main>
   );
 }
+
+
