@@ -1,4 +1,6 @@
 import type { CSSProperties } from "react";
+import Image from "next/image";
+import LightboxButton from "./LightboxButton";
 import { siteConfig } from "@/lib/config";
 import ActionLink from "./ActionLink";
 import CountUp from "./CountUp";
@@ -137,9 +139,26 @@ export default function Details() {
               <span className="t-label light">Prize pool</span>
               <p className="prize">{siteConfig.prizePool}</p>
             </div>
-            <p className="prize-note">Prizes across the Open, Novice and Schools divisions. For international participants, prizes follow the then currency conversion rates.</p>
+            <p className="prize-note">Prizes across the Open, Novice and Schools divisions.</p>
           </Reveal>
         </div>
+
+        <Reveal className="prizes">
+          {siteConfig.prizes.map((p) => (
+            <div className="prize-col" key={p.div}>
+              <h4>{p.div}</h4>
+              <ul>
+                {p.items.map(([k, v]) => (
+                  <li key={k}>
+                    <span>{k}</span>
+                    <b>INR {v}</b>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+          <p className="prize-fx">* {siteConfig.prizeNote}</p>
+        </Reveal>
 
         <Reveal className="fee-head">
           <h3 className="sub">Registration fees</h3>
@@ -189,6 +208,39 @@ export default function Details() {
         </Reveal>
 
         <IasaSpotlight />
+
+        <Reveal className="iasa team-apply">
+          <div className="iasa-poster">
+            <LightboxButton
+              className="iasa-frame"
+              src="/assets/equity-tab-poster.jpg"
+              alt="EIPW 2.0 Equity and Tab team applications open"
+              label="View the Equity/Tab poster full size"
+            >
+              <Image src="/assets/equity-tab-poster.jpg" alt="EIPW 2.0 Equity and Tab team applications open" width={1000} height={1000} sizes="(max-width: 640px) 80vw, 380px" />
+            </LightboxButton>
+          </div>
+          <div className="iasa-copy">
+            <span className="iasa-badge">
+              <i aria-hidden="true" /> Applications open
+            </span>
+            <h3>
+              Join the <em>Equity &amp; Tab teams.</em>
+            </h3>
+            <p>
+              Be part of the team that makes it all happen — from smooth tournament operations to a safe and inclusive
+              space for everyone. Deadline: {siteConfig.teamDeadline}.
+            </p>
+            <div className="team-btns">
+              <ActionLink kind="equity" className="btn btn-rust">
+                Equity team <span aria-hidden="true">↗</span>
+              </ActionLink>
+              <ActionLink kind="tab" className="btn btn-rust">
+                Tab team <span aria-hidden="true">↗</span>
+              </ActionLink>
+            </div>
+          </div>
+        </Reveal>
 
         <Reveal className="finale">
           <Wheel className="fin-wheel" />

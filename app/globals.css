@@ -868,3 +868,13 @@ h2 em { padding-bottom: .04em; background: linear-gradient(currentColor, current
 @media (min-width: 720px) { .soc-row { flex: none; grid-template-columns: repeat(3, auto); margin-left: auto; } .soc { padding: 0 18px; } }
 .waiver { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 22px; margin: 22px auto 0; padding: 14px 22px; max-width: 640px; border-radius: 999px; border: 1.5px dashed var(--rust); font-weight: 600; text-align: center; }
 .waiver strong { text-transform: uppercase; letter-spacing: .08em; color: var(--rust); }
+
+/* Prize breakdown + team applications */
+.prizes { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-top: 14px; }
+.prize-col { padding: 18px 20px; border-radius: 22px; background: #fff; border: 1.5px solid rgba(167,55,27,.22); }
+.prize-col h4 { margin-bottom: 10px; font-family: var(--f-serif); font-size: 1.3rem; color: var(--rust); }
+.prize-col li { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-top: 1px dashed rgba(0,0,0,.12); font-size: .95rem; }
+.prize-col li b { white-space: nowrap; }
+.prize-fx { grid-column: 1 / -1; font-size: .9rem; opacity: .8; text-align: center; }
+.team-btns { display: flex; flex-wrap: wrap; gap: 12px; }
+.team-btns .btn { flex: 1 1 140px; }

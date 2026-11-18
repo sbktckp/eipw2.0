@@ -3,7 +3,7 @@
 //  "#" links and "TBA" values are placeholders waiting on info.
 // ============================================================
 
-export type LinkKey = "register" | "iasa" | "instagram" | "facebook" | "youtube";
+export type LinkKey = "register" | "iasa" | "equity" | "tab" | "instagram" | "facebook" | "youtube";
 export type Cap = {
   label: string;
   tba?: boolean;
@@ -56,6 +56,8 @@ export const siteConfig = {
   links: {
     register: "https://forms.gle/yvnDDZTXPvez8A2z8", // Reg button (registration form)
     iasa: "https://forms.gle/kzHGN7dEfGgfqz3j7", // IA / SA application form
+    equity: "https://forms.gle/Cub9YWGjyLDmRNz9A", // Equity team application
+    tab: "https://forms.gle/ZGHD8BmZ4icMCgrw6", // Tab team application
     instagram: "https://www.instagram.com/kronicle_official/",
     facebook: "https://www.facebook.com/share/1Ejc7aBEDk/",
     youtube: "https://youtube.com/@kroniclekiituniversity6670",
@@ -71,6 +73,16 @@ export const siteConfig = {
   eventStart: "2026-12-05T09:00:00+05:30",
 
   prizePool: "INR 65,000",
+  prizeNote: "For international participants, the prize pool will be in adherence to the then currency conversion rates.",
+  prizes: [
+    { div: "Open", items: [["Winners", "12,000"], ["Runners Up", "8,000"], ["Finalists", "5,000 (×2)"]] },
+    { div: "Novice", items: [["Winners", "7,000"], ["Runners Up", "5,000"], ["Finalists", "3,000 (×2)"]] },
+    { div: "Schools", items: [["Winner", "5,000"]] },
+    { div: "Judges", items: [["Best Judge", "5,000"], ["2nd Best Judge", "4,000"], ["3rd Best Judge", "3,000"]] },
+  ] as { div: string; items: [string, string][] }[],
+
+  // Equity & Tab team applications.
+  teamDeadline: "20th November, 11:59 PM IST",
 
   // WGSM waiver (per team / per judge).
   waiver: { team: 1000, judge: 500 },
@@ -174,7 +186,7 @@ export const siteConfig = {
     {
       cat: "Registration",
       q: "What is the prize pool?",
-      a: "A collective INR 65,000 across the Open, Novice and Schools divisions. For international participants, prizes follow the currency conversion rates at the time.",
+      a: "A collective INR 65,000 across the Open, Novice and Schools divisions. For international participants, the prize pool will be in adherence to the then currency conversion rates.",
     },
     {
       cat: "Registration",
