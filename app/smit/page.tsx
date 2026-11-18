@@ -7,7 +7,7 @@ const NAME = "Smit Bharat Patil";
 const URL_PATH = "/smit";
 const TITLE = "Smit Bharat Patil | Debater (Prime Minister), Kronicle KIIT & Founder of Examlytics";
 const DESC =
-  "Smit Bharat Patil is a British Parliamentary debater who speaks Prime Minister, Tech Lead at Kronicle (KIIT's debating society), builder of the EIPW 2.0 website and Founder & CEO of Examlytics.";
+  "Smit Bharat Patil is a British Parliamentary (BPD) and Asian Parliamentary (APD) debater who mostly speaks Prime Minister, Tech Lead at Kronicle (KIIT's debating society), builder of the EIPW 2.0 website and Founder & CEO of Examlytics.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -18,6 +18,8 @@ export const metadata: Metadata = {
     "Smit Patil debater",
     "Smit Patil Prime Minister BP debate",
     "British Parliamentary debater India",
+    "Asian Parliamentary debater India",
+    "APD BPD debater",
     "Kronicle KIIT debating society",
     "KIIT debater",
     "EIPW 2.0",
@@ -81,7 +83,7 @@ const jsonLd = {
         { "@type": "Organization", name: "Kronicle, the Official Debating Society of KIIT University" },
         { "@type": "Organization", name: "Examlytics", url: "https://examlytics.in" },
       ],
-      knowsAbout: ["British Parliamentary debating", "Debating", "Web development", "Next.js", "TypeScript"],
+      knowsAbout: ["British Parliamentary debating", "Asian Parliamentary debating", "Debating", "Web development", "Next.js", "TypeScript"],
       sameAs,
     },
     {
@@ -122,7 +124,7 @@ export default function SmitPage() {
           <Image className="sx-photo" src="/assets/smit.jpg" alt="Smit Bharat Patil speaking at a podium" width={900} height={1100} priority sizes="160px" />
           <div>
             <h1>Smit Bharat Patil</h1>
-            <p className="sx-role">PM in general. Opening Government, always.</p>
+            <p className="sx-role">PM in general. 1st Prop in APD, Opening Gov in BPD.</p>
             <p className="sx-links">
               <a href="https://smit.website" target="_blank" rel="me noopener">smit.website</a>
               <a href="https://www.linkedin.com/in/sbktckp" target="_blank" rel="me noopener">LinkedIn</a>
@@ -134,7 +136,7 @@ export default function SmitPage() {
         <section aria-labelledby="case-smit">
           <h2 id="case-smit">The case</h2>
           <p>
-            I’m a British Parliamentary debater, and when the draw lets me, I speak Prime Minister. Define the
+            I debate both APD and BPD, and in both I mostly speak Prime Minister: 1st Prop in Asian Parliamentary, Opening Government in British Parliamentary. Define the
             motion, set the burden, run the line and take the points of information. I’m from Kronicle, the Official
             Debating Society of KIIT University, Bhubaneswar, where I’m Tech Lead. When the circuit needed a website,
             I built one for East India Pre-Worlds 2.0.
@@ -144,8 +146,8 @@ export default function SmitPage() {
         <section aria-labelledby="speaker-smit">
           <h2 id="speaker-smit">Speaker profile</h2>
           <ul className="sx-list">
-            <li><b>Position</b><span>Prime Minister (Opening Government)</span></li>
-            <li><b>Format</b><span>British Parliamentary (BPD)</span></li>
+            <li><b>APD</b><span>Prime Minister (1st Prop)</span></li>
+            <li><b>BPD</b><span>Prime Minister (Opening Government)</span></li>
             <li><b>Home society</b><span>Kronicle, KIIT University</span></li>
           </ul>
         </section>
