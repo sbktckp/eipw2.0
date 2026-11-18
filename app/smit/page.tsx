@@ -33,10 +33,12 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: NAME, url: "https://smit.website" }],
   creator: NAME,
-  alternates: { canonical: URL_PATH },
+  alternates: { canonical: URL_PATH, languages: { "en-IN": URL_PATH, "x-default": URL_PATH } },
+  category: "profile",
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large" } },
   openGraph: {
     type: "profile",
+    locale: "en_IN",
     url: URL_PATH,
     title: TITLE,
     description: DESC,
@@ -58,6 +60,33 @@ const sameAs = [
   "https://www.threads.com/@sbktckp",
 ];
 
+const faqs = [
+  {
+    q: "Who is Smit Bharat Patil?",
+    a: "Smit Bharat Patil is a debater and developer from India. He debates in Asian Parliamentary (APD) and British Parliamentary (BPD), mostly speaking Prime Minister. He is Tech Lead at Kronicle, the Official Debating Society of KIIT University, Bhubaneswar, and Founder & CEO of Examlytics.",
+  },
+  {
+    q: "What does Smit Bharat Patil debate?",
+    a: "He debates in both Asian Parliamentary (APD) and British Parliamentary (BPD) formats. In APD he mostly speaks 1st Proposition (Prime Minister), and in BPD he mostly speaks Opening Government (Prime Minister).",
+  },
+  {
+    q: "Who built the EIPW 2.0 website?",
+    a: "Smit Bharat Patil, Tech Lead at Kronicle DebSoc, built the East India Pre-Worlds 2.0 website. EIPW 2.0 is an online British Parliamentary tournament held on 5th and 6th December 2026, organised by Kronicle at KIIT University.",
+  },
+  {
+    q: "What is Examlytics?",
+    a: "Examlytics is an AI-powered exam-prep platform and computer-based testing platform for exams such as NEET, JEE, CUET, GATE and UPSC CSE. Smit Bharat Patil is its Founder & CEO.",
+  },
+  {
+    q: "Where does Smit Bharat Patil study?",
+    a: "He is pursuing a B.Tech in Computer Science & Engineering at KIIT University, Bhubaneswar, and a BS in Data Science & Applications at IIT Madras, both from 2024 to 2028.",
+  },
+  {
+    q: "How can I get in touch with Smit Bharat Patil?",
+    a: "Through his website smit.website, or on LinkedIn, GitHub, X, Instagram and Threads under the handle sbktckp.",
+  },
+];
+
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
@@ -67,7 +96,10 @@ const jsonLd = {
       url: "https://eipw.online/smit",
       name: TITLE,
       description: DESC,
-      inLanguage: "en",
+      inLanguage: "en-IN",
+      dateModified: "2026-11-18",
+      about: { "@id": "https://eipw.online/smit#person" },
+      primaryImageOfPage: { "@type": "ImageObject", url: "https://eipw.online/assets/smit-portrait.jpg", width: 700, height: 700 },
       mainEntity: { "@id": "https://eipw.online/smit#person" },
       isPartOf: { "@type": "WebSite", name: "EIPW 2.0", url: "https://eipw.online" },
     },
@@ -83,12 +115,27 @@ const jsonLd = {
       description: DESC,
       worksFor: { "@type": "Organization", name: "Kronicle, KIIT University" },
       alumniOf: [{ "@type": "CollegeOrUniversity", name: "IIT Madras" }],
+      nationality: { "@type": "Country", name: "India" },
+      alternateName: ["Smit Patil", "sbktckp"],
       affiliation: [
-        { "@type": "Organization", name: "Kronicle, the Official Debating Society of KIIT University" },
+        {
+          "@type": "Organization",
+          name: "Kronicle, the Official Debating Society of KIIT University",
+          location: {
+            "@type": "Place",
+            name: "KIIT University, Bhubaneswar",
+            address: { "@type": "PostalAddress", addressLocality: "Bhubaneswar", addressRegion: "Odisha", addressCountry: "IN" },
+          },
+        },
         { "@type": "Organization", name: "Examlytics", url: "https://examlytics.in" },
       ],
       knowsAbout: ["British Parliamentary debating", "Asian Parliamentary debating", "Debating", "Web development", "Next.js", "TypeScript"],
       sameAs,
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://eipw.online/smit#faq",
+      mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
     },
     {
       "@type": "BreadcrumbList",
@@ -227,10 +274,29 @@ export default function SmitPage() {
           </div>
         </section>
 
-        <section className="section sm-alt">
+        <section className="section sm-alt" aria-labelledby="faq-smit">
+          <div className="wrap two-col">
+            <Reveal>
+              <p className="eyebrow">04 / Questions</p>
+              <h2 id="faq-smit">
+                Quick <em>answers.</em>
+              </h2>
+            </Reveal>
+            <Reveal className="sm-faq" delay={120}>
+              {faqs.map((f) => (
+                <div key={f.q}>
+                  <h3>{f.q}</h3>
+                  <p>{f.a}</p>
+                </div>
+              ))}
+            </Reveal>
+          </div>
+        </section>
+
+        <section className="section">
           <div className="wrap">
             <Reveal>
-              <p className="eyebrow">04 / Points of information</p>
+              <p className="eyebrow">05 / Points of information</p>
               <h2>
                 Find me <em>elsewhere.</em>
               </h2>

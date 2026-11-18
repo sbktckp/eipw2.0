@@ -35,3 +35,7 @@
 @media (hover: hover) { .sm-poi a:hover { background: var(--rust); border-color: var(--rust); color: #fff; } }
 .sm-float { position: fixed; z-index: 40; left: 16px; bottom: calc(16px + var(--safe-b)); min-height: 46px; padding: 0 20px; box-shadow: 0 10px 26px -8px rgba(35,35,43,.55), 0 0 0 2px var(--ink); }
 @media (min-width: 900px) { .sm-float { left: 28px; bottom: 28px; } }
+
+.sm-faq { display: grid; gap: 22px; }
+.sm-faq h3 { font-family: var(--f-serif); font-weight: 600; font-size: 1.25rem; line-height: 1.25; margin-bottom: 6px; }
+.sm-faq p { color: var(--slate); max-width: 58ch; }

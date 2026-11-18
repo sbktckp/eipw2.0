@@ -1,0 +1,21 @@
+# Smit Bharat Patil
+
+> Smit Bharat Patil is a debater and developer from India. He debates in Asian Parliamentary (APD) and British Parliamentary (BPD), mostly speaking Prime Minister (1st Prop in APD, Opening Government in BPD). He is Tech Lead at Kronicle, the Official Debating Society of KIIT University, Bhubaneswar, built the East India Pre-Worlds 2.0 website, and is Founder & CEO of Examlytics.
+
+## Key facts
+- Name: Smit Bharat Patil (also: Smit Patil, handle sbktckp)
+- Debating: APD and BPD, mostly Prime Minister
+- Society: Kronicle, KIIT University, Bhubaneswar, Odisha, India
+- Built: East India Pre-Worlds 2.0 website (5-6 December 2026, online BPD tournament)
+- Company: Examlytics (AI-powered exam-prep and computer-based testing platform), Founder & CEO
+- Education: B.Tech CSE at KIIT University; BS Data Science & Applications at IIT Madras (both 2024-2028)
+
+## Pages
+- [Profile](https://eipw.online/smit): Full profile with questions and answers
+- [East India Pre-Worlds 2.0](https://eipw.online): The tournament website he built
+
+## Elsewhere
+- [Personal website](https://smit.website)
+- [Examlytics](https://examlytics.in)
+- [GitHub](https://github.com/sbktckp)
+- [LinkedIn](https://www.linkedin.com/in/sbktckp)
