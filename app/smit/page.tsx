@@ -5,9 +5,9 @@ import "./smit.css";
 
 const NAME = "Smit Bharat Patil";
 const URL_PATH = "/smit";
-const TITLE = "Smit Bharat Patil | Founder of Examlytics, Developer & Builder of EIPW 2.0";
+const TITLE = "Smit Bharat Patil | Debater (Prime Minister), Kronicle KIIT & Founder of Examlytics";
 const DESC =
-  "Smit Bharat Patil is an engineer, developer and entrepreneur, Founder & CEO of Examlytics, who built the East India Pre-Worlds (EIPW 2.0) website for Kronicle, the debating society of KIIT University, Bhubaneswar.";
+  "Smit Bharat Patil is a British Parliamentary debater who speaks Prime Minister, Tech Lead at Kronicle (KIIT's debating society), builder of the EIPW 2.0 website and Founder & CEO of Examlytics.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -15,21 +15,30 @@ export const metadata: Metadata = {
   keywords: [
     "Smit Bharat Patil",
     "Smit Patil",
-    "Smit Patil developer",
+    "Smit Patil debater",
+    "Smit Patil Prime Minister BP debate",
+    "British Parliamentary debater India",
+    "Kronicle KIIT debating society",
+    "KIIT debater",
+    "EIPW 2.0",
+    "East India Pre-Worlds",
     "Examlytics founder",
-    "Smit Patil Examlytics",
     "sbktckp",
-    "Smit Patil KIIT",
-    "EIPW 2.0 website",
-    "East India Pre-Worlds website developer",
-    "Kronicle KIIT website",
-    "Next.js developer India",
   ],
   authors: [{ name: NAME, url: "https://smit.website" }],
   creator: NAME,
   alternates: { canonical: URL_PATH },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large" } },
-  openGraph: { type: "profile", url: URL_PATH, title: TITLE, description: DESC, siteName: "EIPW 2.0", firstName: "Smit", lastName: "Patil", images: [{ url: "/assets/smit.jpg", width: 900, height: 1100, alt: "Smit Bharat Patil" }] },
+  openGraph: {
+    type: "profile",
+    url: URL_PATH,
+    title: TITLE,
+    description: DESC,
+    siteName: "EIPW 2.0",
+    firstName: "Smit",
+    lastName: "Patil",
+    images: [{ url: "/assets/smit.jpg", width: 900, height: 1100, alt: "Smit Bharat Patil speaking at a podium" }],
+  },
   twitter: { card: "summary_large_image", title: TITLE, description: DESC, images: ["/assets/smit.jpg"] },
 };
 
@@ -61,15 +70,18 @@ const jsonLd = {
       "@id": "https://eipw.online/smit#person",
       name: NAME,
       givenName: "Smit",
-      image: "https://eipw.online/assets/smit.jpg",
       familyName: "Patil",
+      image: "https://eipw.online/assets/smit.jpg",
       url: "https://eipw.online/smit",
-      jobTitle: "Founder & CEO, Examlytics",
-      description: "Engineer, developer and entrepreneur based in India. Founder & CEO of Examlytics, an AI-powered exam-prep platform.",
-      worksFor: { "@type": "Organization", name: "Examlytics", url: "https://examlytics.in" },
+      jobTitle: "Debater and Tech Lead, Kronicle",
+      description: DESC,
+      worksFor: { "@type": "Organization", name: "Kronicle, KIIT University" },
       alumniOf: [{ "@type": "CollegeOrUniversity", name: "IIT Madras" }],
-      knowsAbout: ["Web development", "Next.js", "React", "TypeScript", "Three.js", "Supabase", "Postgres", "Python", "Digital marketing"],
-      affiliation: { "@type": "CollegeOrUniversity", name: "KIIT University" },
+      affiliation: [
+        { "@type": "Organization", name: "Kronicle, the Official Debating Society of KIIT University" },
+        { "@type": "Organization", name: "Examlytics", url: "https://examlytics.in" },
+      ],
+      knowsAbout: ["British Parliamentary debating", "Debating", "Web development", "Next.js", "TypeScript"],
       sameAs,
     },
     {
@@ -82,20 +94,19 @@ const jsonLd = {
   ],
 };
 
-const work = [
-  { t: "Examlytics", d: "A computer-based testing platform for NEET, JEE, CUET, GATE and UPSC CSE.", href: "https://examlytics.in" },
+const extensions = [
+  { t: "EIPW 2.0", d: "Built the website for East India Pre-Worlds 2.0. You're standing in it.", href: "/" },
+  { t: "Examlytics", d: "A computer-based testing platform for NEET, JEE, CUET, GATE and UPSC CSE. Founder & CEO.", href: "https://examlytics.in" },
   { t: "Verve Run Club", d: "Website, ticketing and live results for a Bhubaneswar running club.", href: "https://ververun.club" },
-  { t: "EIPW 2.0", d: "The website for East India Pre-Worlds 2.0, an online BPD tournament.", href: "/" },
-  { t: "Kamakshi & HeForShe", d: "A protest-zine website for a KIIT gender-equality society. In development." },
-  { t: "Clipency, Narva, Ekam Finance, NEXelite Media", d: "A campaign platform, a storefront, a personal finance platform and an agency site." },
+  { t: "Kamakshi & HeForShe", d: "A protest-zine website for a KIIT gender-equality society. Still in prep time." },
 ];
 
 const roles = [
+  ["Tech Lead", "Kronicle DebSoc"],
   ["Founder & CEO", "Examlytics"],
   ["Director of Growth & Technology", "Verve Run Club"],
   ["Full Stack Engineer", "NEXelite Media"],
-  ["Tech Lead", "Kronicle DebSoc, Kamakshi & HeForShe"],
-  ["IT Consultant", "Infiltrix"],
+  ["Tech Lead", "Kamakshi & HeForShe"],
 ];
 
 export default function SmitPage() {
@@ -104,14 +115,14 @@ export default function SmitPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <div className="sx-wrap">
         <nav className="sx-top" aria-label="Page">
-          <Link href="/">← EIPW 2.0</Link>
+          <Link href="/">← Back to EIPW 2.0</Link>
         </nav>
 
         <header className="sx-head">
-          <Image className="sx-photo" src="/assets/smit.jpg" alt="Smit Bharat Patil" width={900} height={1100} priority sizes="160px" />
+          <Image className="sx-photo" src="/assets/smit.jpg" alt="Smit Bharat Patil speaking at a podium" width={900} height={1100} priority sizes="160px" />
           <div>
             <h1>Smit Bharat Patil</h1>
-            <p className="sx-role">Engineer, developer and entrepreneur based in India.</p>
+            <p className="sx-role">PM in general. Opening Government, always.</p>
             <p className="sx-links">
               <a href="https://smit.website" target="_blank" rel="me noopener">smit.website</a>
               <a href="https://www.linkedin.com/in/sbktckp" target="_blank" rel="me noopener">LinkedIn</a>
@@ -120,20 +131,29 @@ export default function SmitPage() {
           </div>
         </header>
 
-        <section aria-labelledby="about-smit">
-          <h2 id="about-smit">About</h2>
+        <section aria-labelledby="case-smit">
+          <h2 id="case-smit">The case</h2>
           <p>
-            I’m the Founder &amp; CEO of <a href="https://examlytics.in" target="_blank" rel="noopener">Examlytics</a>, an
-            AI-powered exam-prep platform, and I’ve worked across fintech, agency and creator-economy projects. I built
-            this website for East India Pre-Worlds 2.0, hosted by Kronicle, the Official Debating Society of KIIT
-            University, Bhubaneswar, where I’m also Tech Lead.
+            I’m a British Parliamentary debater, and when the draw lets me, I speak Prime Minister. Define the
+            motion, set the burden, run the line and take the points of information. I’m from Kronicle, the Official
+            Debating Society of KIIT University, Bhubaneswar, where I’m Tech Lead. When the circuit needed a website,
+            I built one for East India Pre-Worlds 2.0.
           </p>
         </section>
 
-        <section aria-labelledby="work-smit">
-          <h2 id="work-smit">Work</h2>
+        <section aria-labelledby="speaker-smit">
+          <h2 id="speaker-smit">Speaker profile</h2>
           <ul className="sx-list">
-            {work.map((w) => (
+            <li><b>Position</b><span>Prime Minister (Opening Government)</span></li>
+            <li><b>Format</b><span>British Parliamentary (BPD)</span></li>
+            <li><b>Home society</b><span>Kronicle, KIIT University</span></li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="ext-smit">
+          <h2 id="ext-smit">Extensions</h2>
+          <ul className="sx-list">
+            {extensions.map((w) => (
               <li key={w.t}>
                 {w.href ? (
                   <a href={w.href} {...(w.href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})}>
@@ -149,10 +169,10 @@ export default function SmitPage() {
         </section>
 
         <section aria-labelledby="now-smit">
-          <h2 id="now-smit">Currently</h2>
+          <h2 id="now-smit">Off the floor</h2>
           <ul className="sx-list">
             {roles.map(([r, o]) => (
-              <li key={r}>
+              <li key={r + o}>
                 <b>{r}</b>
                 <span>{o}</span>
               </li>
@@ -168,13 +188,8 @@ export default function SmitPage() {
           </ul>
         </section>
 
-        <section aria-labelledby="stack-smit">
-          <h2 id="stack-smit">Tools</h2>
-          <p>Next.js, React, TypeScript, Tailwind CSS, Three.js, Supabase and Postgres, Python, Vercel, Git, Docker.</p>
-        </section>
-
-        <section aria-labelledby="links-smit">
-          <h2 id="links-smit">Elsewhere</h2>
+        <section aria-labelledby="poi-smit">
+          <h2 id="poi-smit">Points of information</h2>
           <p className="sx-links">
             {sameAs.map((u) => (
               <a key={u} href={u} rel="me noopener" target="_blank">
@@ -184,7 +199,7 @@ export default function SmitPage() {
           </p>
         </section>
 
-        <footer className="sx-foot">Made with ♥ by Smit Bharat Patil</footer>
+        <footer className="sx-foot">Made with ♥ by Smit Bharat Patil. This House believes you should always take the POI.</footer>
       </div>
     </main>
   );
