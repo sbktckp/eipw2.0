@@ -33,3 +33,4 @@
 
 .sm-poi a { border: 1.5px solid var(--slate); padding: 6px 14px; font-size: .74rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: var(--slate); text-decoration: none; transition: background .2s, color .2s, border-color .2s; }
 @media (hover: hover) { .sm-poi a:hover { background: var(--rust); border-color: var(--rust); color: #fff; } }
+.sm-back { margin-top: 32px; }
