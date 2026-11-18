@@ -131,9 +131,6 @@ export default function SmitPage() {
               </h1>
               <p className="sm-role">PM in general. 1st Prop in APD, Opening Gov in BPD.</p>
               <div className="sm-cta">
-                <a className="btn btn-amber" href="/">
-                  <span aria-hidden="true">←</span> Back to main site
-                </a>
                 <a className="btn btn-rust" href="https://smit.website" target="_blank" rel="me noopener">
                   smit.website <span aria-hidden="true">↗</span>
                 </a>
@@ -245,14 +242,12 @@ export default function SmitPage() {
                 </a>
               ))}
             </Reveal>
-            <Reveal className="sm-back" delay={160}>
-              <a className="btn btn-amber" href="/">
-                <span aria-hidden="true">←</span> Back to main site
-              </a>
-            </Reveal>
           </div>
         </section>
       </main>
+      <a className="btn btn-amber sm-float" href="/">
+        <span aria-hidden="true">←</span> Back to main site
+      </a>
       <Footer />
     </>
   );

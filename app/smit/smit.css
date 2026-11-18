@@ -1,4 +1,4 @@
-﻿/* /smit — built from the main site's own tokens, sections and components. */
+/* /smit — built from the main site's own tokens, sections and components. */
 .sm-hero {
   position: relative; isolation: isolate; overflow: hidden;
   padding: calc(var(--nav-h) + var(--safe-t) + 36px) 0 72px;
@@ -33,4 +33,5 @@
 
 .sm-poi a { border: 1.5px solid var(--slate); padding: 6px 14px; font-size: .74rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: var(--slate); text-decoration: none; transition: background .2s, color .2s, border-color .2s; }
 @media (hover: hover) { .sm-poi a:hover { background: var(--rust); border-color: var(--rust); color: #fff; } }
-.sm-back { margin-top: 32px; }
+.sm-float { position: fixed; z-index: 40; left: 16px; bottom: calc(16px + var(--safe-b)); min-height: 46px; padding: 0 20px; box-shadow: 0 10px 26px -8px rgba(35,35,43,.55), 0 0 0 2px var(--ink); }
+@media (min-width: 900px) { .sm-float { left: 28px; bottom: 28px; } }
