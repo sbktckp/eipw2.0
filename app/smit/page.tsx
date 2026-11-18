@@ -1,7 +1,6 @@
 ﻿import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import Fx from "./Fx";
 import "./smit.css";
 
 const NAME = "Smit Bharat Patil";
@@ -83,137 +82,76 @@ const jsonLd = {
   ],
 };
 
-const marquee = ["Examlytics", "Verve Run Club", "EIPW 2.0", "Kronicle DebSoc", "Kamakshi & HeForShe", "NEXelite Media", "Clipency", "Narva", "Ekam Finance", "Infiltrix"];
-
-const projects = [
-  { t: "Examlytics", d: "Computer-based testing platform for NEET, JEE, CUET, GATE and UPSC CSE, with AI-generated retests, institute dashboards and offline-first design.", tag: "Live · Flagship", href: "https://examlytics.in", big: true },
-  { t: "Verve Run Club", d: "Website, ticketing and live results for a Bhubaneswar running club.", tag: "Live", href: "https://ververun.club" },
-  { t: "EIPW 2.0", d: "The website you came from: schedule, prize pool, registration and applications for an online BPD tournament.", tag: "Live", href: "/" },
-  { t: "Kamakshi & HeForShe", d: "Protest-zine website for a KIIT gender-equality society.", tag: "In development" },
-  { t: "Clipency", d: "Campaign platform connecting brands with content clippers.", tag: "Built" },
-  { t: "Narva", d: "Digital storefront for a doctor-led sleep wellness brand.", tag: "Built" },
-  { t: "Ekam Finance", d: "Personal finance platform.", tag: "Built" },
-  { t: "NEXelite Media", d: "Agency website.", tag: "Built" },
+const work = [
+  { t: "Examlytics", d: "A computer-based testing platform for NEET, JEE, CUET, GATE and UPSC CSE.", href: "https://examlytics.in" },
+  { t: "Verve Run Club", d: "Website, ticketing and live results for a Bhubaneswar running club.", href: "https://ververun.club" },
+  { t: "EIPW 2.0", d: "The website for East India Pre-Worlds 2.0, an online BPD tournament.", href: "/" },
+  { t: "Kamakshi & HeForShe", d: "A protest-zine website for a KIIT gender-equality society. In development." },
+  { t: "Clipency, Narva, Ekam Finance, NEXelite Media", d: "A campaign platform, a storefront, a personal finance platform and an agency site." },
 ];
 
-const now = [
+const roles = [
   ["Founder & CEO", "Examlytics"],
   ["Director of Growth & Technology", "Verve Run Club"],
   ["Full Stack Engineer", "NEXelite Media"],
-  ["Tech Lead", "Kronicle DebSoc · Kamakshi & HeForShe"],
-  ["Information Technology Consultant", "Infiltrix"],
+  ["Tech Lead", "Kronicle DebSoc, Kamakshi & HeForShe"],
+  ["IT Consultant", "Infiltrix"],
 ];
-
-const skills = ["Next.js", "React", "Three.js / R3F", "TypeScript", "Tailwind CSS", "Supabase", "Postgres", "Row-Level Security", "Python", ".NET", "Vercel", "Git", "Docker", "Generative AI", "Digital marketing", "Graphic design", "Public speaking"];
 
 export default function SmitPage() {
   return (
     <main className="sx">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <Fx />
-      <div className="sx-aurora" aria-hidden="true">
-        <i />
-        <i />
-        <i />
-      </div>
-
       <div className="sx-wrap">
         <nav className="sx-top" aria-label="Page">
-          <span>eipw.online/smit</span>
           <Link href="/">← EIPW 2.0</Link>
         </nav>
 
-        <header className="sx-hero">
-          <div className="sx-hero-copy">
-            <span className="sx-badge">
-              <i /> Made with ♥ · Open to build
-            </span>
-            <h1>
-              <span>Smit Bharat</span>
-              <span>Patil</span>
-            </h1>
-            <p className="sx-type">
-              I’m a <b data-type="Founder & CEO|Full Stack Engineer|Tech Lead|Entrepreneur|Builder of EIPW 2.0" />
+        <header className="sx-head">
+          <Image className="sx-photo" src="/assets/smit.jpg" alt="Smit Bharat Patil" width={900} height={1100} priority sizes="160px" />
+          <div>
+            <h1>Smit Bharat Patil</h1>
+            <p className="sx-role">Engineer, developer and entrepreneur based in India.</p>
+            <p className="sx-links">
+              <a href="https://smit.website" target="_blank" rel="me noopener">smit.website</a>
+              <a href="https://www.linkedin.com/in/sbktckp" target="_blank" rel="me noopener">LinkedIn</a>
+              <a href="https://github.com/sbktckp" target="_blank" rel="me noopener">GitHub</a>
             </p>
-            <p className="sx-lead">
-              Engineer, developer and entrepreneur based in India. <strong>Founder &amp; CEO of Examlytics</strong>, an
-              AI-powered exam-prep platform, with experience across fintech, agency and creator-economy projects, and
-              the builder of the official <strong>East India Pre-Worlds 2.0</strong> website for Kronicle, the Official
-              Debating Society of KIIT University, Bhubaneswar.
-            </p>
-            <div className="sx-cta">
-              <a className="sx-btn p" href="https://smit.website" target="_blank" rel="me noopener">
-                Visit smit.website ↗
-              </a>
-              <a className="sx-btn g" href="https://www.linkedin.com/in/sbktckp" target="_blank" rel="me noopener">
-                LinkedIn
-              </a>
-              <a className="sx-btn g" href="https://github.com/sbktckp" target="_blank" rel="me noopener">
-                GitHub
-              </a>
-            </div>
           </div>
-
-          <figure className="sx-photo" data-tilt>
-            <div className="sx-ring" aria-hidden="true" />
-            <Image src="/assets/smit.jpg" alt="Smit Bharat Patil speaking at a podium" width={900} height={1100} priority sizes="(max-width: 860px) 80vw, 420px" />
-            <figcaption>Smit Bharat Patil</figcaption>
-            <span className="sx-float f1">Next.js</span>
-            <span className="sx-float f2">Examlytics</span>
-            <span className="sx-float f3">EIPW 2.0</span>
-          </figure>
         </header>
-      </div>
 
-      <div className="sx-marq" aria-hidden="true">
-        <div>
-          {[...marquee, ...marquee].map((m, i) => (
-            <span key={i}>{m}</span>
-          ))}
-        </div>
-      </div>
-
-      <div className="sx-wrap">
-        <section className="sx-stats sx-rv" aria-label="At a glance">
-          <div className="sx-stat"><b data-to="9">9</b><span>Projects shipped</span></div>
-          <div className="sx-stat"><b data-to="7">7</b><span>Active roles</span></div>
-          <div className="sx-stat"><b data-to="2">2</b><span>Degrees in progress</span></div>
-          <div className="sx-stat"><b data-to="2028">2028</b><span>Graduating</span></div>
+        <section aria-labelledby="about-smit">
+          <h2 id="about-smit">About</h2>
+          <p>
+            I’m the Founder &amp; CEO of <a href="https://examlytics.in" target="_blank" rel="noopener">Examlytics</a>, an
+            AI-powered exam-prep platform, and I’ve worked across fintech, agency and creator-economy projects. I built
+            this website for East India Pre-Worlds 2.0, hosted by Kronicle, the Official Debating Society of KIIT
+            University, Bhubaneswar, where I’m also Tech Lead.
+          </p>
         </section>
 
-        <section className="sx-sec sx-rv" aria-labelledby="work-smit">
-          <h2 id="work-smit">Featured <em>work</em></h2>
-          <p className="sx-sub">Things I’ve built and shipped.</p>
-          <ul className="sx-grid">
-            {projects.map((p) => {
-              const inner = (
-                <>
-                  <span className={`sx-tag ${p.tag.startsWith("Live") ? "" : "dev"}`}>{p.tag}</span>
-                  <h3>{p.t}</h3>
-                  <p>{p.d}</p>
-                  {p.href && <span className="sx-go">Visit ↗</span>}
-                </>
-              );
-              return (
-                <li key={p.t} className={p.big ? "sx-big sx-card" : "sx-card"} data-tilt>
-                  {p.href ? (
-                    <a className="sx-cardlink" href={p.href} {...(p.href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})}>
-                      {inner}
-                    </a>
-                  ) : (
-                    <div className="sx-cardlink">{inner}</div>
-                  )}
-                </li>
-              );
-            })}
+        <section aria-labelledby="work-smit">
+          <h2 id="work-smit">Work</h2>
+          <ul className="sx-list">
+            {work.map((w) => (
+              <li key={w.t}>
+                {w.href ? (
+                  <a href={w.href} {...(w.href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})}>
+                    {w.t}
+                  </a>
+                ) : (
+                  <b>{w.t}</b>
+                )}
+                <span>{w.d}</span>
+              </li>
+            ))}
           </ul>
         </section>
 
-        <section className="sx-sec sx-rv" aria-labelledby="now-smit">
-          <h2 id="now-smit">What I’m <em>doing</em></h2>
-          <p className="sx-sub">Current roles.</p>
-          <ul className="sx-tl">
-            {now.map(([r, o]) => (
+        <section aria-labelledby="now-smit">
+          <h2 id="now-smit">Currently</h2>
+          <ul className="sx-list">
+            {roles.map(([r, o]) => (
               <li key={r}>
                 <b>{r}</b>
                 <span>{o}</span>
@@ -222,48 +160,32 @@ export default function SmitPage() {
           </ul>
         </section>
 
-        <section className="sx-sec sx-rv" aria-labelledby="skills-smit">
-          <h2 id="skills-smit">Tech <em>stack</em></h2>
-          <p className="sx-sub">Tools I reach for.</p>
-          <ul className="sx-chips">
-            {skills.map((s) => (
-              <li key={s}>{s}</li>
-            ))}
+        <section aria-labelledby="edu-smit">
+          <h2 id="edu-smit">Education</h2>
+          <ul className="sx-list">
+            <li><b>B.Tech, Computer Science &amp; Engineering</b><span>KIIT University, 2024 – 2028</span></li>
+            <li><b>BS in Data Science &amp; Applications</b><span>IIT Madras, 2024 – 2028</span></li>
           </ul>
         </section>
 
-        <section className="sx-sec sx-rv" aria-labelledby="edu-smit">
-          <h2 id="edu-smit"><em>Education</em></h2>
-          <p className="sx-sub">Studying both at once, 2024 – 2028.</p>
-          <ul className="sx-tl">
-            <li><b>B.Tech, Computer Science &amp; Engineering</b><span>Kalinga Institute of Industrial Technology (KIIT), Bhubaneswar</span></li>
-            <li><b>BS in Data Science &amp; Applications</b><span>IIT Madras</span></li>
-          </ul>
+        <section aria-labelledby="stack-smit">
+          <h2 id="stack-smit">Tools</h2>
+          <p>Next.js, React, TypeScript, Tailwind CSS, Three.js, Supabase and Postgres, Python, Vercel, Git, Docker.</p>
         </section>
 
-        <section className="sx-sec sx-rv" aria-labelledby="links-smit">
-          <h2 id="links-smit">Find me <em>elsewhere</em></h2>
-          <p className="sx-sub">&nbsp;</p>
-          <ul className="sx-soc">
+        <section aria-labelledby="links-smit">
+          <h2 id="links-smit">Elsewhere</h2>
+          <p className="sx-links">
             {sameAs.map((u) => (
-              <li key={u}>
-                <a href={u} rel="me noopener" target="_blank">
-                  <span>{u.replace("https://", "").replace("www.", "")}</span>
-                  <i aria-hidden="true">↗</i>
-                </a>
-              </li>
+              <a key={u} href={u} rel="me noopener" target="_blank">
+                {u.replace("https://", "").replace("www.", "")}
+              </a>
             ))}
-          </ul>
+          </p>
         </section>
 
-        <footer className="sx-foot">
-          <p>
-            Made with <b>♥</b> by Smit Bharat Patil · <Link href="/">Back to EIPW 2.0</Link>
-          </p>
-        </footer>
+        <footer className="sx-foot">Made with ♥ by Smit Bharat Patil</footer>
       </div>
     </main>
   );
 }
-
-
