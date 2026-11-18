@@ -25,7 +25,7 @@ export default function ContactCard({ person, lead }: { person: Convenor; lead?:
       await navigator.clipboard.writeText(person.phone);
       setCopied(true);
       setTimeout(() => setCopied(false), 1600);
-      say(`${person.name}â€™s number copied`);
+      say(`${person.name}'s number copied`);
     } catch {
       say(person.phone);
     }
