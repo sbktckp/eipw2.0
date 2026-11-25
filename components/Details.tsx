@@ -5,8 +5,10 @@ import { siteConfig } from "@/lib/config";
 import ActionLink from "./ActionLink";
 import CountUp from "./CountUp";
 import IasaSpotlight from "./IasaSpotlight";
+import NoviceCriteria from "./NoviceCriteria";
 import Reveal from "./Reveal";
 import ScheduleButton from "./ScheduleButton";
+import TeammateSpotlight from "./TeammateSpotlight";
 import Wheel from "./Wheel";
 
 const Icon = ({ children }: { children: React.ReactNode }) => (
@@ -206,6 +208,10 @@ export default function Details() {
           <span>INR {siteConfig.waiver.team} / team</span>
           <span>INR {siteConfig.waiver.judge} / judge</span>
         </Reveal>
+
+        <NoviceCriteria />
+
+        <TeammateSpotlight />
 
         <IasaSpotlight />
 

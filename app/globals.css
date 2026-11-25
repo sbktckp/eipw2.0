@@ -892,3 +892,17 @@ h2 em { padding-bottom: .04em; background: linear-gradient(currentColor, current
 .smit-card a:not(.btn) { color: var(--rust); text-decoration: underline; text-underline-offset: 3px; }
 .smit-lead { font-size: 1.15rem; }
 .smit-card .btn { margin-top: 28px; display: inline-block; }
+
+/* Teammate Finder + Novice criteria spotlights (reuse .iasa) */
+.iasa-copy .tf-note { padding: 10px 14px; border-left: 3px solid var(--rust); border-radius: 8px; background: rgba(167,55,27,.07); font-size: .95rem; }
+.iasa-copy .tf-note em { font-style: italic; color: var(--rust); }
+.novice { border-color: rgba(30,70,110,.3); box-shadow: 0 18px 36px -26px rgba(30,70,110,.6); }
+.novice .iasa-frame { transform: rotate(2deg); box-shadow: 0 26px 40px -22px rgba(30,70,110,.8); }
+.nv-list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.nv-list li { display: flex; align-items: center; gap: 14px; padding: 12px 14px; border: 1.5px dashed rgba(30,70,110,.35); border-radius: 14px; background: #f3f7fa; }
+.nv-list b { flex: none; min-width: 2.6ch; font-family: var(--f-serif); font-size: 2rem; line-height: 1; color: #1e466e; text-align: center; }
+.nv-list span { color: var(--slate); font-size: .95rem; }
+@media (min-width: 900px) {
+  .iasa.flip { grid-template-columns: 1fr auto; }
+  .iasa.flip .iasa-poster { order: 2; }
+}

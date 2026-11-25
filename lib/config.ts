@@ -3,7 +3,7 @@
 //  "#" links and "TBA" values are placeholders waiting on info.
 // ============================================================
 
-export type LinkKey = "register" | "iasa" | "equity" | "tab" | "instagram" | "facebook" | "youtube";
+export type LinkKey = "register" | "teammate" | "iasa" | "equity" | "tab" | "instagram" | "facebook" | "youtube";
 export type Cap = {
   label: string;
   tba?: boolean;
@@ -55,6 +55,7 @@ export const siteConfig = {
   // A "#" link shows a "coming soon" toast instead of navigating.
   links: {
     register: "https://forms.gle/yvnDDZTXPvez8A2z8", // Reg button (registration form)
+    teammate: "https://forms.gle/b5dWnTpzdYwxxnmy5", // Teammate Finder form (find a partner before registering)
     iasa: "https://forms.gle/kzHGN7dEfGgfqz3j7", // IA / SA application form
     equity: "https://forms.gle/Cub9YWGjyLDmRNz9A", // Equity team application
     tab: "https://forms.gle/ZGHD8BmZ4icMCgrw6", // Tab team application
@@ -83,6 +84,12 @@ export const siteConfig = {
 
   // Equity & Tab team applications.
   teamDeadline: "20th November, 11:59 PM IST",
+
+  // Novice division eligibility (both must hold).
+  novice: {
+    breaks: 3, // at most this many open speaker breaks
+    major: "No major breaks as judge or speaker (Worlds, UADC, ABP, etc.)",
+  },
 
   // WGSM waiver (per team / per judge).
   waiver: { team: 1000, judge: 500 },
@@ -185,6 +192,11 @@ export const siteConfig = {
     },
     {
       cat: "Registration",
+      q: "I don't have a partner. Can I still participate?",
+      a: "Yes. Fill out the Teammate Finder Form and we'll pair you up with a fellow debater. Please use it to find and confirm your partner before registering.",
+    },
+    {
+      cat: "Registration",
       q: "How much does it cost?",
       a: "INR 600 per speaker/judge for Indian participants, and USD 10 per speaker/judge for international participants.",
     },
@@ -197,6 +209,11 @@ export const siteConfig = {
       cat: "Registration",
       q: "Is there a WGSM waiver?",
       a: "Yes — INR 1000 per team and INR 500 per judge.",
+    },
+    {
+      cat: "Rules",
+      q: "Who counts as a novice?",
+      a: "Novice speakers must have 3 or fewer open speaker breaks, and no major breaks as a judge or speaker (Worlds, UADC, ABP, etc.).",
     },
     {
       cat: "Rules",
