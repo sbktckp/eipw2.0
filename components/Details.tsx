@@ -4,7 +4,7 @@ import ActionLink from "./ActionLink";
 import CountUp from "./CountUp";
 import Reveal from "./Reveal";
 import ScheduleButton from "./ScheduleButton";
-import Gates from "./Gates";
+import Rooms from "./Rooms";
 import Wheel from "./Wheel";
 
 const Icon = ({ children }: { children: React.ReactNode }) => (
@@ -206,7 +206,7 @@ export default function Details() {
         </Reveal>
 
         <Reveal>
-          <Gates />
+          <Rooms />
         </Reveal>
 
         <Reveal className="finale">

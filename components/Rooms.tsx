@@ -7,7 +7,7 @@ import ActionLink from "./ActionLink";
 import SplitFlap from "./SplitFlap";
 import { useUI } from "./UIProvider";
 
-type Gate = {
+type Room = {
   key: string;
   board: string; // departure-board headline (caps)
   chip: string;
@@ -22,8 +22,8 @@ type Gate = {
 
 const letter = (i: number) => String.fromCharCode(65 + i);
 
-/** "Pick your gate": every way into EIPW as one swipeable deck, instead of four stacked blocks. */
-export default function Gates() {
+/** "Pick your room": every way into EIPW as one swipeable deck, instead of four stacked blocks. */
+export default function Rooms() {
   const { openLightbox } = useUI();
   const track = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
@@ -34,7 +34,7 @@ export default function Gates() {
 
   const { breaks, major } = siteConfig.novice;
 
-  const gates: Gate[] = [
+  const rooms: Room[] = [
     {
       key: "partner",
       board: "NEED A PARTNER?",
@@ -179,14 +179,14 @@ export default function Gates() {
         }),
       { root, threshold: 0.6 },
     );
-    root.querySelectorAll(".gate").forEach((el) => io.observe(el));
+    root.querySelectorAll(".room").forEach((el) => io.observe(el));
     return () => io.disconnect();
   }, []);
 
-  // Deep links like /#gate-novice jump straight to that card.
+  // Deep links like /#room-novice jump straight to that card.
   useEffect(() => {
     const fromHash = () => {
-      const i = gates.findIndex((g) => `#gate-${g.key}` === window.location.hash);
+      const i = rooms.findIndex((g) => `#room-${g.key}` === window.location.hash);
       if (i >= 0) {
         document.getElementById("join")?.scrollIntoView({ behavior: "smooth", block: "start" });
         go(i, "instant");
@@ -207,35 +207,35 @@ export default function Gates() {
   }
 
   return (
-    <div className="gates" id="join">
+    <div className="rooms" id="join">
       <div className="g-head">
         <p className="eyebrow">Find your way in</p>
         <h3 className="sub">
-          Pick your <em>gate.</em>
+          Pick your <em>room.</em>
         </h3>
       </div>
 
       <div className="g-board" aria-hidden="false">
         <div className="g-board-top">
           <span>
-            Gate <b>{letter(active)}</b>
+            Room <b>{letter(active)}</b>
           </span>
-          <span className="g-blink">● Now boarding</span>
+          <span className="g-blink">● Now in session</span>
           <span>
-            {active + 1}/{gates.length}
+            {active + 1}/{rooms.length}
           </span>
         </div>
-        <SplitFlap text={gates[active].board} className="g-flap" />
+        <SplitFlap text={rooms[active].board} className="g-flap" />
       </div>
 
       <div className="g-tabs" role="tablist" aria-label="Ways to join EIPW 2.0">
-        {gates.map((g, i) => (
+        {rooms.map((g, i) => (
           <button
             key={g.key}
             type="button"
             role="tab"
             aria-selected={active === i}
-            aria-controls={`gate-${g.key}`}
+            aria-controls={`room-${g.key}`}
             className={`g-tab${active === i ? " on" : ""}`}
             onClick={() => go(i)}
           >
@@ -246,13 +246,13 @@ export default function Gates() {
       </div>
 
       <div className="g-track" ref={track}>
-        {gates.map((g, i) => (
+        {rooms.map((g, i) => (
           <article
             key={g.key}
-            id={`gate-${g.key}`}
+            id={`room-${g.key}`}
             role="tabpanel"
             data-i={i}
-            className={`gate g-${g.key}${active === i ? " on" : ""}`}
+            className={`room g-${g.key}${active === i ? " on" : ""}`}
             aria-label={g.chip}
           >
             <div className="g-stub">
@@ -282,19 +282,19 @@ export default function Gates() {
       </div>
 
       <div className="g-nav">
-        <button type="button" className="g-arrow" aria-label="Previous gate" disabled={active === 0} onClick={() => go(active - 1)}>
+        <button type="button" className="g-arrow" aria-label="Previous room" disabled={active === 0} onClick={() => go(active - 1)}>
           ←
         </button>
         <div className="g-dots" aria-hidden="true">
-          {gates.map((g, i) => (
+          {rooms.map((g, i) => (
             <i key={g.key} className={active === i ? "on" : ""} />
           ))}
         </div>
         <button
           type="button"
           className="g-arrow"
-          aria-label="Next gate"
-          disabled={active === gates.length - 1}
+          aria-label="Next room"
+          disabled={active === rooms.length - 1}
           onClick={() => go(active + 1)}
         >
           →

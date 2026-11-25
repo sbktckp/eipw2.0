@@ -8,7 +8,7 @@ const explore = [
   ["About", "/#about"],
   ["Details", "/#details"],
   ["Ways in", "/#join"],
-  ["Novice criteria", "/#gate-novice"],
+  ["Novice criteria", "/#room-novice"],
   ["Chief Adjudicators", "/#cap"],
   ["FAQ", "/#faq"],
   ["Contact", "/#contact"],

@@ -84,7 +84,7 @@ export const siteConfig = {
 
   // Equity & Tab team applications.
   teamDeadline: "20th November, 11:59 PM IST",
-  teamClosesAt: "2026-11-20T23:59:00+05:30", // after this the Equity/Tab gate shows as closed
+  teamClosesAt: "2026-11-20T23:59:00+05:30", // after this the Equity/Tab room shows as closed
 
   // Novice division eligibility (both must hold).
   novice: {
