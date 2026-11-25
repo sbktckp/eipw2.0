@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 
-export const alt = "EIPW 2.0 · East India Pre-Worlds — 5th–6th December 2026, online BPD. Registrations open.";
+export const alt = "EIPW 2.0 · East India Pre-Worlds, 5th–6th December 2026, online BPD. Registrations open.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 

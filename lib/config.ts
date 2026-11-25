@@ -1,5 +1,5 @@
 // ============================================================
-//  EIPW 2.0 — everything that changes lives in THIS file.
+//  EIPW 2.0: everything that changes lives in THIS file.
 //  "#" links and "TBA" values are placeholders waiting on info.
 // ============================================================
 
@@ -70,7 +70,7 @@ export const siteConfig = {
   },
   instagramHandle: "@kronicle_official",
 
-  // Countdown target (IST). The time of day is a guess — change as needed.
+  // Countdown target (IST). The time of day is a guess; change as needed.
   eventStart: "2026-12-05T09:00:00+05:30",
 
   prizePool: "INR 65,000",
@@ -84,6 +84,7 @@ export const siteConfig = {
 
   // Equity & Tab team applications.
   teamDeadline: "20th November, 11:59 PM IST",
+  teamClosesAt: "2026-11-20T23:59:00+05:30", // after this the Equity/Tab gate shows as closed
 
   // Novice division eligibility (both must hold).
   novice: {
@@ -191,7 +192,7 @@ export const siteConfig = {
     {
       cat: "Registration",
       q: "How do I register?",
-      a: "Hit the Reg button anywhere on this page to open the registration form. Adjudicators and speakers who want to join as individuals can apply with the IA / SA button — those applications are open now.",
+      a: "Hit the Reg button anywhere on this page to open the registration form. Adjudicators and speakers who want to join as individuals can apply with the IA / SA button. Those applications are open now.",
     },
     {
       cat: "Registration",
@@ -211,7 +212,7 @@ export const siteConfig = {
     {
       cat: "Registration",
       q: "Is there a WGSM waiver?",
-      a: "Yes — INR 1000 per team and INR 500 per judge.",
+      a: "Yes: INR 1000 per team and INR 500 per judge.",
     },
     {
       cat: "Rules",

@@ -1,21 +1,34 @@
-# Smit Bharat Patil
+# East India Pre-Worlds 2.0 (EIPW 2.0)
 
-> Smit Bharat Patil is a debater and developer from India. He debates in Asian Parliamentary (APD) and British Parliamentary (BPD), mostly speaking Prime Minister (1st Prop in APD, Opening Government in BPD). He is Tech Lead at Kronicle, the Official Debating Society of KIIT University, Bhubaneswar, built the East India Pre-Worlds 2.0 website, and is Founder & CEO of Examlytics.
+> East India Pre-Worlds 2.0 is an online British Parliamentary (BP / BPD) debating tournament hosted by Kronicle, the Official Debating Society of KIIT University, Bhubaneswar, India. It runs on 5th-6th December 2026 on Zoom and Discord, with Open, Novice and Schools divisions and an INR 65,000 prize pool. Tagline: "From the East, to the world."
 
 ## Key facts
-- Name: Smit Bharat Patil (also: Smit Patil, handle sbktckp)
-- Debating: APD and BPD, mostly Prime Minister
-- Society: Kronicle, KIIT University, Bhubaneswar, Odisha, India
-- Built: East India Pre-Worlds 2.0 website (5-6 December 2026, online BPD tournament)
-- Company: Examlytics (AI-powered exam-prep and computer-based testing platform), Founder & CEO
-- Education: B.Tech CSE at KIIT University; BS Data Science & Applications at IIT Madras (both 2024-2028)
+- Dates: 5th-6th December 2026 (briefings on 4th December)
+- Format: British Parliamentary Debate (BPD), 5 in-rounds, then outrounds
+- Mode: fully online, Zoom & Discord
+- Divisions: Open, Novice, Schools
+- Novice criteria: 3 or fewer open speaker breaks, AND no major breaks as judge or speaker (Worlds, UADC, ABP, etc.)
+- Adjudicator policy: N = N - 2
+- Registration fees: INR 600 per speaker/judge (Indian participants); USD 10 per speaker/judge (international participants)
+- WGSM waiver: INR 1000 per team, INR 500 per judge
+- Prize pool: INR 65,000 (Open winners INR 12,000; Novice winners INR 7,000; Schools winner INR 5,000; Best Judge INR 5,000)
+- Chief Adjudicator Panel (CAP): Vansh Chadha, Rushdoon Ahmed, Mauricio Jarufe Caballero, Maya
+- Organiser: Kronicle, KIIT University (motto: per virtutem veritas)
+
+## How to take part
+- [Register](https://forms.gle/yvnDDZTXPvez8A2z8): team registration form for speakers and judges
+- [Teammate Finder Form](https://forms.gle/b5dWnTpzdYwxxnmy5): for debaters without a partner; find and confirm a partner before registering
+- [IA/SA application](https://forms.gle/kzHGN7dEfGgfqz3j7): independent adjudicators and independent speakers
+
+## Contact
+- Rajat, Convenor: +91 90632 00395
+- Alitiya, Co-Convenor: +91 91473 88235
+- Ayetri, Co-Convenor: +91 63674 63650
+- Debarghya, Co-Convenor: +91 62896 27738
+- Instagram: [@kronicle_official](https://www.instagram.com/kronicle_official/)
 
 ## Pages
-- [Profile](https://eipw.online/smit): Full profile with questions and answers
-- [East India Pre-Worlds 2.0](https://eipw.online): The tournament website he built
-
-## Elsewhere
-- [Personal website](https://smit.website)
-- [Examlytics](https://examlytics.in)
-- [GitHub](https://github.com/sbktckp)
-- [LinkedIn](https://www.linkedin.com/in/sbktckp)
+- [EIPW 2.0 home](https://eipw.online): all tournament details, schedule, CAP, FAQ and contacts
+- [Ways in](https://eipw.online/#join): teammate finder, novice criteria, IA/SA and Equity/Tab teams
+- [FAQ](https://eipw.online/#faq)
+- [Website credits: Smit Bharat Patil](https://eipw.online/smit): profile of the developer who built this site (Tech Lead at Kronicle)

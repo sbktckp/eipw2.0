@@ -1,0 +1,305 @@
+"use client";
+
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import Image from "next/image";
+import { siteConfig } from "@/lib/config";
+import ActionLink from "./ActionLink";
+import SplitFlap from "./SplitFlap";
+import { useUI } from "./UIProvider";
+
+type Gate = {
+  key: string;
+  board: string; // departure-board headline (caps)
+  chip: string;
+  title: ReactNode;
+  status: "open" | "info" | "closed";
+  statusText: string;
+  poster: string;
+  posterAlt: string;
+  body: ReactNode;
+  actions: ReactNode;
+};
+
+const letter = (i: number) => String.fromCharCode(65 + i);
+
+/** "Pick your gate": every way into EIPW as one swipeable deck, instead of four stacked blocks. */
+export default function Gates() {
+  const { openLightbox } = useUI();
+  const track = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(0);
+  const [teamClosed, setTeamClosed] = useState(false);
+
+  // Decided on the client so the static page doesn't freeze the build-time date.
+  useEffect(() => setTeamClosed(Date.now() > Date.parse(siteConfig.teamClosesAt)), []);
+
+  const { breaks, major } = siteConfig.novice;
+
+  const gates: Gate[] = [
+    {
+      key: "partner",
+      board: "NEED A PARTNER?",
+      chip: "Partner",
+      title: (
+        <>
+          No partner? <em>We&rsquo;ll find one.</em>
+        </>
+      ),
+      status: "open",
+      statusText: "Form open",
+      poster: "/assets/teammate-finder-poster.jpg",
+      posterAlt: "EIPW 2.0 Teammate Finder Form poster",
+      body: (
+        <>
+          <p>
+            Fill out the Teammate Finder Form and we&rsquo;ll pair you with a fellow debater, so nobody misses EIPW
+            for lack of a teammate.
+          </p>
+          <ol className="g-steps">
+            <li>Find &amp; confirm your partner here</li>
+            <li>Then register as a team</li>
+          </ol>
+        </>
+      ),
+      actions: (
+        <>
+          <ActionLink kind="teammate" className="btn btn-rust">
+            Find a teammate <span aria-hidden="true">↗</span>
+          </ActionLink>
+          <ActionLink kind="register" className="btn btn-ghost">
+            Register <span aria-hidden="true">↗</span>
+          </ActionLink>
+        </>
+      ),
+    },
+    {
+      key: "novice",
+      board: "AM I A NOVICE?",
+      chip: "Novice?",
+      title: (
+        <>
+          Are you a <em>novice?</em>
+        </>
+      ),
+      status: "info",
+      statusText: "Both must be true",
+      poster: "/assets/novice-criteria-poster.png",
+      posterAlt: `EIPW 2.0 novice criteria: ${breaks} or fewer open speaker breaks and no major breaks`,
+      body: (
+        <ul className="g-check">
+          <li>
+            <b>≤{breaks}</b>
+            <span>open speaker breaks (less than, or equal to {breaks})</span>
+          </li>
+          <li>
+            <b>0</b>
+            <span>{major.replace(/^No m/, "M")}</span>
+          </li>
+        </ul>
+      ),
+      actions: (
+        <ActionLink kind="register" className="btn btn-rust">
+          Register for Novice <span aria-hidden="true">↗</span>
+        </ActionLink>
+      ),
+    },
+    {
+      key: "iasa",
+      board: "JUDGE OR SPEAK SOLO",
+      chip: "IA / SA",
+      title: (
+        <>
+          Judge or speak <em>with us.</em>
+        </>
+      ),
+      status: "open",
+      statusText: "Applications open",
+      poster: "/assets/iasa-poster.jpeg",
+      posterAlt: "EIPW 2.0 IA/SA application poster, a Kolkata tram ticket",
+      body: (
+        <p>
+          Join as an independent adjudicator or an independent speaker, and help make EIPW 2.0 an enriching debating
+          experience.
+        </p>
+      ),
+      actions: (
+        <ActionLink kind="iasa" className="btn btn-rust">
+          Apply for IA / SA <span aria-hidden="true">↗</span>
+        </ActionLink>
+      ),
+    },
+    {
+      key: "crew",
+      board: "RUN THE SHOW",
+      chip: "Equity & Tab",
+      title: (
+        <>
+          Equity &amp; <em>Tab teams.</em>
+        </>
+      ),
+      status: teamClosed ? "closed" : "open",
+      statusText: teamClosed ? "Closed" : `Open till ${siteConfig.teamDeadline.split(",")[0]}`,
+      poster: "/assets/equity-tab-poster.jpg",
+      posterAlt: "EIPW 2.0 Equity and Tab team applications poster",
+      body: teamClosed ? (
+        <p>
+          Applications closed on {siteConfig.teamDeadline}. Thank you to everyone who applied! Still keen to help?
+          Reach out to the convenors.
+        </p>
+      ) : (
+        <p>
+          Be part of the team behind smooth tournament operations and a safe, inclusive space for everyone. Deadline:{" "}
+          {siteConfig.teamDeadline}.
+        </p>
+      ),
+      actions: teamClosed ? (
+        <a className="btn btn-ghost" href="#contact">
+          Contact convenors <span aria-hidden="true">→</span>
+        </a>
+      ) : (
+        <>
+          <ActionLink kind="equity" className="btn btn-rust">
+            Equity team <span aria-hidden="true">↗</span>
+          </ActionLink>
+          <ActionLink kind="tab" className="btn btn-rust">
+            Tab team <span aria-hidden="true">↗</span>
+          </ActionLink>
+        </>
+      ),
+    },
+  ];
+
+  // Follow whichever card is centred in the swipe track.
+  useEffect(() => {
+    const root = track.current;
+    if (!root) return;
+    const io = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((e) => {
+          if (e.isIntersecting) setActive(Number((e.target as HTMLElement).dataset.i));
+        }),
+      { root, threshold: 0.6 },
+    );
+    root.querySelectorAll(".gate").forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+
+  // Deep links like /#gate-novice jump straight to that card.
+  useEffect(() => {
+    const fromHash = () => {
+      const i = gates.findIndex((g) => `#gate-${g.key}` === window.location.hash);
+      if (i >= 0) {
+        document.getElementById("join")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        go(i, "instant");
+      }
+    };
+    fromHash();
+    window.addEventListener("hashchange", fromHash);
+    return () => window.removeEventListener("hashchange", fromHash);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  function go(i: number, behavior: ScrollBehavior = "smooth") {
+    const root = track.current;
+    const card = root?.children[i] as HTMLElement | undefined;
+    if (!root || !card) return;
+    root.scrollTo({ left: card.offsetLeft - (root.clientWidth - card.clientWidth) / 2, behavior });
+    setActive(i);
+  }
+
+  return (
+    <div className="gates" id="join">
+      <div className="g-head">
+        <p className="eyebrow">Find your way in</p>
+        <h3 className="sub">
+          Pick your <em>gate.</em>
+        </h3>
+      </div>
+
+      <div className="g-board" aria-hidden="false">
+        <div className="g-board-top">
+          <span>
+            Gate <b>{letter(active)}</b>
+          </span>
+          <span className="g-blink">● Now boarding</span>
+          <span>
+            {active + 1}/{gates.length}
+          </span>
+        </div>
+        <SplitFlap text={gates[active].board} className="g-flap" />
+      </div>
+
+      <div className="g-tabs" role="tablist" aria-label="Ways to join EIPW 2.0">
+        {gates.map((g, i) => (
+          <button
+            key={g.key}
+            type="button"
+            role="tab"
+            aria-selected={active === i}
+            aria-controls={`gate-${g.key}`}
+            className={`g-tab${active === i ? " on" : ""}`}
+            onClick={() => go(i)}
+          >
+            <b>{letter(i)}</b>
+            {g.chip}
+          </button>
+        ))}
+      </div>
+
+      <div className="g-track" ref={track}>
+        {gates.map((g, i) => (
+          <article
+            key={g.key}
+            id={`gate-${g.key}`}
+            role="tabpanel"
+            data-i={i}
+            className={`gate g-${g.key}${active === i ? " on" : ""}`}
+            aria-label={g.chip}
+          >
+            <div className="g-stub">
+              <span className="g-letter" aria-hidden="true">
+                {letter(i)}
+              </span>
+              <button
+                type="button"
+                className="g-poster"
+                aria-label={`View the ${g.chip} poster full size`}
+                onClick={() => openLightbox(g.poster, g.posterAlt)}
+              >
+                <Image src={g.poster} alt={g.posterAlt} width={400} height={400} sizes="(max-width: 640px) 120px, 180px" />
+              </button>
+              <span className="g-tap">Tap poster</span>
+            </div>
+            <div className="g-body">
+              <span className={`g-status s-${g.status}`}>
+                <i aria-hidden="true" /> {g.statusText}
+              </span>
+              <h4>{g.title}</h4>
+              {g.body}
+              <div className="g-acts">{g.actions}</div>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div className="g-nav">
+        <button type="button" className="g-arrow" aria-label="Previous gate" disabled={active === 0} onClick={() => go(active - 1)}>
+          ←
+        </button>
+        <div className="g-dots" aria-hidden="true">
+          {gates.map((g, i) => (
+            <i key={g.key} className={active === i ? "on" : ""} />
+          ))}
+        </div>
+        <button
+          type="button"
+          className="g-arrow"
+          aria-label="Next gate"
+          disabled={active === gates.length - 1}
+          onClick={() => go(active + 1)}
+        >
+          →
+        </button>
+      </div>
+    </div>
+  );
+}

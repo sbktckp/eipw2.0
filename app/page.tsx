@@ -9,10 +9,15 @@ import Marquee from "@/components/Marquee";
 import MobileDock from "@/components/MobileDock";
 import MotionFX from "@/components/MotionFX";
 import Nav from "@/components/Nav";
+import { homeJsonLd } from "@/lib/seo";
 
 export default function Page() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(homeJsonLd).replace(/</g, "\\u003c") }}
+      />
       <MotionFX />
       <Nav />
       <main id="top">

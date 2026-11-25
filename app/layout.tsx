@@ -19,17 +19,53 @@ export const metadata: Metadata = {
           ? "https://eipw2.vercel.app"
           : "http://localhost:5173"),
   ),
-  title: "EIPW 2.0 | East India Pre-Worlds 2026",
+  title: {
+    default: "EIPW 2.0 | East India Pre-Worlds 2026 · Online BP Debate Tournament",
+    template: "%s | EIPW 2.0",
+  },
   description:
-    "East India Pre-Worlds 2.0 — an online BPD tournament by Kronicle, KIIT. 5th–6th December 2026. Open, Novice & Schools.",
+    "East India Pre-Worlds 2.0 (EIPW) by Kronicle, KIIT University: an online British Parliamentary debate tournament on 5–6 December 2026. Open, Novice & Schools divisions, INR 65,000 prize pool, N=N-2. Register, find a teammate or apply as IA/SA.",
   applicationName: "EIPW 2.0",
+  keywords: [
+    "EIPW",
+    "EIPW 2.0",
+    "East India Pre-Worlds",
+    "East India Pre Worlds 2026",
+    "pre-worlds debate",
+    "BP debate tournament India",
+    "British Parliamentary debate",
+    "online debate tournament",
+    "novice debate tournament",
+    "schools debate",
+    "Kronicle KIIT",
+    "KIIT debating society",
+    "WUDC prep",
+    "debate tournament December 2026",
+  ],
+  category: "education",
+  creator: "Kronicle, KIIT University",
+  publisher: "Kronicle, KIIT University",
+  alternates: { canonical: "/", languages: { "en-IN": "/", "x-default": "/" } },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
+  },
   openGraph: {
     title: "EIPW 2.0 | East India Pre-Worlds",
-    description: "From the East, to the world. 5th–6th December 2026 · Online BPD.",
+    description:
+      "From the East, to the world. Online BP debate on 5–6 December 2026 · Open, Novice & Schools · INR 65,000 prize pool.",
     type: "website",
+    url: "/",
+    siteName: "East India Pre-Worlds 2.0",
+    locale: "en_IN",
   },
   // og:image comes from app/opengraph-image.tsx
-  twitter: { card: "summary_large_image", title: "EIPW 2.0 | East India Pre-Worlds" },
+  twitter: {
+    card: "summary_large_image",
+    title: "EIPW 2.0 | East India Pre-Worlds",
+    description: "Online BP debate · 5–6 Dec 2026 · Open, Novice & Schools · INR 65,000 prize pool.",
+  },
   appleWebApp: { capable: true, title: "EIPW 2.0", statusBarStyle: "default" },
 };
 

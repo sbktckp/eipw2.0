@@ -8,6 +8,7 @@ import Wheel from "./Wheel";
 const links = [
   ["About", "/#about"],
   ["Details", "/#details"],
+  ["Ways in", "/#join"],
   ["CAP", "/#cap"],
   ["FAQ", "/#faq"],
   ["Contact", "/#contact"],

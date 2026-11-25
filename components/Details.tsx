@@ -1,14 +1,10 @@
 import type { CSSProperties } from "react";
-import Image from "next/image";
-import LightboxButton from "./LightboxButton";
 import { siteConfig } from "@/lib/config";
 import ActionLink from "./ActionLink";
 import CountUp from "./CountUp";
-import IasaSpotlight from "./IasaSpotlight";
-import NoviceCriteria from "./NoviceCriteria";
 import Reveal from "./Reveal";
 import ScheduleButton from "./ScheduleButton";
-import TeammateSpotlight from "./TeammateSpotlight";
+import Gates from "./Gates";
 import Wheel from "./Wheel";
 
 const Icon = ({ children }: { children: React.ReactNode }) => (
@@ -209,43 +205,8 @@ export default function Details() {
           <span>INR {siteConfig.waiver.judge} / judge</span>
         </Reveal>
 
-        <NoviceCriteria />
-
-        <TeammateSpotlight />
-
-        <IasaSpotlight />
-
-        <Reveal className="iasa team-apply">
-          <div className="iasa-poster">
-            <LightboxButton
-              className="iasa-frame"
-              src="/assets/equity-tab-poster.jpg"
-              alt="EIPW 2.0 Equity and Tab team applications open"
-              label="View the Equity/Tab poster full size"
-            >
-              <Image src="/assets/equity-tab-poster.jpg" alt="EIPW 2.0 Equity and Tab team applications open" width={1000} height={1000} sizes="(max-width: 640px) 80vw, 380px" />
-            </LightboxButton>
-          </div>
-          <div className="iasa-copy">
-            <span className="iasa-badge">
-              <i aria-hidden="true" /> Applications open
-            </span>
-            <h3>
-              Join the <em>Equity &amp; Tab teams.</em>
-            </h3>
-            <p>
-              Be part of the team that makes it all happen — from smooth tournament operations to a safe and inclusive
-              space for everyone. Deadline: {siteConfig.teamDeadline}.
-            </p>
-            <div className="team-btns">
-              <ActionLink kind="equity" className="btn btn-rust">
-                Equity team <span aria-hidden="true">↗</span>
-              </ActionLink>
-              <ActionLink kind="tab" className="btn btn-rust">
-                Tab team <span aria-hidden="true">↗</span>
-              </ActionLink>
-            </div>
-          </div>
+        <Reveal>
+          <Gates />
         </Reveal>
 
         <Reveal className="finale">
@@ -260,7 +221,7 @@ export default function Details() {
             <h3>
               Ready to <em>debate?</em>
             </h3>
-            <p className="fin-sub">Pick your path into EIPW 2.0 — 5th &amp; 6th December, online.</p>
+            <p className="fin-sub">Pick your path into EIPW 2.0: 5th &amp; 6th December, online.</p>
           </div>
 
           <div className="paths">

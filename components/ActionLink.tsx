@@ -20,7 +20,7 @@ export default function ActionLink({ kind, className, children, onClick }: Props
       onClick={(e) => {
         if (!ready) {
           e.preventDefault();
-          say("Link coming soon — stay tuned!");
+          say("Link coming soon. Stay tuned!");
         }
         onClick?.();
       }}

@@ -20,9 +20,9 @@ export default function MobileDock() {
       <ActionLink kind="register" className="dk dk-reg">
         Reg
       </ActionLink>
-      <ActionLink kind="iasa" className="dk dk-ia">
-        IA / SA
-      </ActionLink>
+      <a href="#join" className="dk dk-ia">
+        Ways in
+      </a>
       <ScheduleButton className="dk dk-sch">Schedule</ScheduleButton>
     </div>
   );

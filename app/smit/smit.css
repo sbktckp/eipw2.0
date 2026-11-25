@@ -1,4 +1,4 @@
-/* /smit — built from the main site's own tokens, sections and components. */
+/* /smit: built from the main site's own tokens, sections and components. */
 .sm-hero {
   position: relative; isolation: isolate; overflow: hidden;
   padding: calc(var(--nav-h) + var(--safe-t) + 36px) 0 72px;

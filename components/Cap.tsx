@@ -60,12 +60,12 @@ export default function Cap() {
                     <LightboxButton
                       className="cap-frame"
                       src={cap.poster}
-                      alt={`${full} — ${cap.label}, EIPW 2.0 poster`}
+                      alt={`${full}, ${cap.label}, EIPW 2.0 poster`}
                       label={`View ${full} poster full size`}
                     >
                       <Image
                         src={cap.poster}
-                        alt={`${full} — ${cap.label}, EIPW 2.0 poster`}
+                        alt={`${full}, ${cap.label}, EIPW 2.0 poster`}
                         width={1080}
                         height={1080}
                         sizes="(max-width: 900px) 80vw, 440px"

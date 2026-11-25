@@ -7,6 +7,8 @@ import Wheel from "./Wheel";
 const explore = [
   ["About", "/#about"],
   ["Details", "/#details"],
+  ["Ways in", "/#join"],
+  ["Novice criteria", "/#gate-novice"],
   ["Chief Adjudicators", "/#cap"],
   ["FAQ", "/#faq"],
   ["Contact", "/#contact"],
@@ -73,6 +75,11 @@ export default function Footer() {
                   </ActionLink>
                 </li>
                 <li>
+                  <ActionLink kind="teammate" className="foot-link">
+                    Find a teammate <i aria-hidden="true">↗</i>
+                  </ActionLink>
+                </li>
+                <li>
                   <ActionLink kind="iasa" className="foot-link">
                     IA / SA <i aria-hidden="true">↗</i>
                   </ActionLink>
@@ -118,6 +125,8 @@ export default function Footer() {
           <li>British Parliamentary</li>
           <li>Online · Zoom &amp; Discord</li>
           <li>Open · Novice · Schools</li>
+          <li>Prize pool {siteConfig.prizePool}</li>
+          <li>N = N − 2</li>
         </ul>
 
         <div className="foot-bottom">
