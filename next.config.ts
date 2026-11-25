@@ -9,8 +9,6 @@ const nextConfig: NextConfig = {
       { source: "/", destination: "/2.0", permanent: false },
       // Short alias.
       { source: "/2", destination: "/2.0", permanent: true },
-      // Everything now lives under /2.0.
-      { source: "/smit", destination: "/2.0/smit", permanent: true },
     ];
   },
 };

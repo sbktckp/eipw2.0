@@ -8,7 +8,7 @@ import Wheel from "@/components/Wheel";
 import "./smit.css";
 
 const NAME = "Smit Bharat Patil";
-const URL_PATH = "/2.0/smit";
+const URL_PATH = "/smit";
 const TITLE = "Smit Bharat Patil | Debater (Prime Minister), Kronicle KIIT & Founder of Examlytics";
 const DESC =
   "Smit Bharat Patil is a British Parliamentary (BPD) and Asian Parliamentary (APD) debater who mostly speaks Prime Minister, Tech Lead at Kronicle (KIIT's debating society), builder of the EIPW 2.0 website and Founder & CEO of Examlytics.";
@@ -92,25 +92,25 @@ const jsonLd = {
   "@graph": [
     {
       "@type": "ProfilePage",
-      "@id": "https://eipw.online/2.0/smit#page",
-      url: "https://eipw.online/2.0/smit",
+      "@id": "https://eipw.online/smit#page",
+      url: "https://eipw.online/smit",
       name: TITLE,
       description: DESC,
       inLanguage: "en-IN",
       dateModified: "2026-11-18",
-      about: { "@id": "https://eipw.online/2.0/smit#person" },
+      about: { "@id": "https://eipw.online/smit#person" },
       primaryImageOfPage: { "@type": "ImageObject", url: "https://eipw.online/assets/smit-portrait.jpg", width: 700, height: 700 },
-      mainEntity: { "@id": "https://eipw.online/2.0/smit#person" },
-      isPartOf: { "@type": "WebSite", name: "EIPW 2.0", url: "https://eipw.online/2.0" },
+      mainEntity: { "@id": "https://eipw.online/smit#person" },
+      isPartOf: { "@type": "WebSite", name: "EIPW 2.0", url: "https://eipw.online" },
     },
     {
       "@type": "Person",
-      "@id": "https://eipw.online/2.0/smit#person",
+      "@id": "https://eipw.online/smit#person",
       name: NAME,
       givenName: "Smit",
       familyName: "Patil",
       image: "https://eipw.online/assets/smit-portrait.jpg",
-      url: "https://eipw.online/2.0/smit",
+      url: "https://eipw.online/smit",
       jobTitle: "Debater and Tech Lead, Kronicle",
       description: DESC,
       worksFor: { "@type": "Organization", name: "Kronicle, KIIT University" },
@@ -134,21 +134,21 @@ const jsonLd = {
     },
     {
       "@type": "FAQPage",
-      "@id": "https://eipw.online/2.0/smit#faq",
+      "@id": "https://eipw.online/smit#faq",
       mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
     },
     {
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "EIPW 2.0", item: "https://eipw.online/2.0" },
-        { "@type": "ListItem", position: 2, name: NAME, item: "https://eipw.online/2.0/smit" },
+        { "@type": "ListItem", position: 1, name: "EIPW 2.0", item: "https://eipw.online" },
+        { "@type": "ListItem", position: 2, name: NAME, item: "https://eipw.online/smit" },
       ],
     },
   ],
 };
 
 const extensions = [
-  { t: "EIPW 2.0", d: "The website for East India Pre-Worlds 2.0. You’re standing in it.", href: "/2.0" },
+  { t: "EIPW 2.0", d: "The website for East India Pre-Worlds 2.0. You’re standing in it.", href: "/" },
   { t: "Examlytics", d: "A computer-based testing platform for NEET, JEE, CUET, GATE and UPSC CSE. Founder & CEO.", href: "https://examlytics.in" },
   { t: "Verve Run Club", d: "Website, ticketing and live results for a Bhubaneswar running club.", href: "https://ververun.club" },
   { t: "Kamakshi & HeForShe", d: "A protest-zine website for a KIIT gender-equality society. Still in prep time." },
@@ -234,7 +234,7 @@ export default function SmitPage() {
                   <p>{w.d}</p>
                   {w.href && (
                     <a className="sm-go" href={w.href} {...(w.href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})}>
-                      {w.href === "/2.0" ? "Back to the site" : "Visit"} <i aria-hidden="true">↗</i>
+                      {w.href === "/" ? "Back to the site" : "Visit"} <i aria-hidden="true">↗</i>
                     </a>
                   )}
                 </Reveal>
@@ -311,7 +311,7 @@ export default function SmitPage() {
           </div>
         </section>
       </main>
-      <a className="btn btn-amber sm-float" href="/2.0">
+      <a className="btn btn-amber sm-float" href="/">
         <span aria-hidden="true">←</span> Back to main site
       </a>
       <Footer />
