@@ -927,11 +927,11 @@ h2 em { padding-bottom: .04em; background: linear-gradient(currentColor, current
 .g-tab:active { transform: scale(.96); }
 
 /* swipe track */
-.g-track { display: flex; align-items: flex-start; gap: 14px; margin: 14px calc(var(--gutter) * -1) 0; padding: 8px var(--gutter) 22px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); overscroll-behavior-x: contain; scrollbar-width: none; }
+.g-track { display: flex; align-items: flex-start; gap: 14px; margin: 4px calc(var(--gutter) * -1) -14px; padding: 14px var(--gutter) 44px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); overscroll-behavior-x: contain; scrollbar-width: none; }
 .g-track::-webkit-scrollbar { display: none; }
-.room { --tint: var(--rust); flex: 0 0 86%; display: grid; grid-template-rows: auto 1fr; scroll-snap-align: center; border-radius: 24px; background: #fff; box-shadow: 0 0 0 1.5px rgba(87,87,97,.14), 0 24px 40px -28px rgba(35,35,43,.55); transform: scale(.93) rotate(-1.2deg); opacity: .6; transition: transform .45s cubic-bezier(.2,.8,.2,1), opacity .35s, box-shadow .35s; }
+.room { --tint: var(--rust); flex: 0 0 86%; display: grid; grid-template-rows: auto 1fr; scroll-snap-align: center; border-radius: 24px; background: #fff; box-shadow: 0 0 0 1.5px rgba(87,87,97,.14), 0 14px 24px -18px rgba(35,35,43,.45); transform: scale(.93) rotate(-1.2deg); opacity: .6; transition: transform .45s cubic-bezier(.2,.8,.2,1), opacity .35s, box-shadow .35s; }
 .room:nth-child(even) { transform: scale(.93) rotate(1.2deg); }
-.room.on { transform: none; opacity: 1; box-shadow: 0 0 0 2px var(--tint), 0 30px 50px -28px rgba(35,35,43,.65); }
+.room.on { transform: none; opacity: 1; box-shadow: 0 0 0 2px var(--tint), 0 18px 30px -18px rgba(35,35,43,.55); }
 .g-novice { --tint: #1e466e; } .g-iasa { --tint: var(--green); } .g-crew { --tint: var(--slate); }
 
 /* ticket stub with perforation */
@@ -960,7 +960,7 @@ h2 em { padding-bottom: .04em; background: linear-gradient(currentColor, current
 .g-check b { flex: none; min-width: 2.4ch; font-family: var(--f-serif); font-size: 1.8rem; line-height: 1; color: #1e466e; text-align: center; }
 .g-check span { font-size: .9rem; color: var(--slate); }
 .g-acts { display: flex; flex-wrap: wrap; gap: 10px; padding-top: 6px; }
-.g-acts .btn { flex: 1 1 130px; }
+.g-acts .btn { flex: 1 1 auto; white-space: nowrap; }
 
 .g-nav { display: flex; align-items: center; justify-content: center; gap: 16px; }
 .g-arrow { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid rgba(87,87,97,.35); background: #fff; color: var(--ink); font-size: 1.1rem; cursor: pointer; transition: opacity .2s, transform .15s; }
@@ -977,8 +977,8 @@ h2 em { padding-bottom: .04em; background: linear-gradient(currentColor, current
 }
 @media (min-width: 900px) {
   .rooms { margin-top: 56px; }
-  .g-tabs, .g-track { margin-inline: 0; padding-inline: 0; }
-  .g-track { scroll-padding-inline: 0; }
+  .g-tabs { margin-inline: 0; padding-inline: 0; }
+  .g-track { margin-inline: -18px; padding-inline: 18px; scroll-padding-inline: 18px; }
   .room { flex-basis: calc(50% - 7px); }
   .g-poster { width: 140px; }
 }

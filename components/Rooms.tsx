@@ -26,6 +26,7 @@ const letter = (i: number) => String.fromCharCode(65 + i);
 export default function Rooms() {
   const { openLightbox } = useUI();
   const track = useRef<HTMLDivElement>(null);
+  const target = useRef<number | null>(null);
   const [active, setActive] = useState(0);
   const [teamClosed, setTeamClosed] = useState(false);
 
@@ -169,18 +170,45 @@ export default function Rooms() {
   ];
 
   // Follow whichever card is centred in the swipe track.
+  // Active card = the one nearest the track's centre, except at the two ends, where it's the first/last card.
+  // (On wide screens two cards fit side by side, so "centre" alone would wrongly pick B on load.)
   useEffect(() => {
     const root = track.current;
     if (!root) return;
-    const io = new IntersectionObserver(
-      (entries) =>
-        entries.forEach((e) => {
-          if (e.isIntersecting) setActive(Number((e.target as HTMLElement).dataset.i));
-        }),
-      { root, threshold: 0.6 },
-    );
-    root.querySelectorAll(".room").forEach((el) => io.observe(el));
-    return () => io.disconnect();
+    let raf = 0;
+    const pick = () => {
+      raf = 0;
+      const cards = Array.from(root.children) as HTMLElement[];
+      const max = root.scrollWidth - root.clientWidth;
+      let i: number;
+      if (root.scrollLeft <= 8) i = 0;
+      else if (root.scrollLeft >= max - 8) i = cards.length - 1;
+      else {
+        const mid = root.scrollLeft + root.clientWidth / 2;
+        i = cards.reduce(
+          (best, c, k) =>
+            Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid) <
+            Math.abs(cards[best].offsetLeft + cards[best].offsetWidth / 2 - mid)
+              ? k
+              : best,
+          0,
+        );
+      }
+      // While a tab/arrow tap is scrolling us somewhere, don't flicker through the cards in between.
+      if (target.current !== null) {
+        if (i !== target.current) return;
+        target.current = null;
+      }
+      setActive(i);
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(pick);
+    };
+    root.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      root.removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(raf);
+    };
   }, []);
 
   // Deep links like /#room-novice jump straight to that card.
@@ -192,6 +220,8 @@ export default function Rooms() {
         go(i, "instant");
       }
     };
+    // Partner (A) is the default: start at the left edge unless a #room-… link asked for another card.
+    if (!rooms.some((g) => `#room-${g.key}` === window.location.hash) && track.current) track.current.scrollLeft = 0;
     fromHash();
     window.addEventListener("hashchange", fromHash);
     return () => window.removeEventListener("hashchange", fromHash);
@@ -202,7 +232,13 @@ export default function Rooms() {
     const root = track.current;
     const card = root?.children[i] as HTMLElement | undefined;
     if (!root || !card) return;
-    root.scrollTo({ left: card.offsetLeft - (root.clientWidth - card.clientWidth) / 2, behavior });
+    const max = root.scrollWidth - root.clientWidth;
+    const left = i === 0 ? 0 : i === root.children.length - 1 ? max : card.offsetLeft - (root.clientWidth - card.clientWidth) / 2;
+    target.current = i;
+    window.setTimeout(() => {
+      if (target.current === i) target.current = null; // safety: never stay locked
+    }, 900);
+    root.scrollTo({ left, behavior });
     setActive(i);
   }
 
