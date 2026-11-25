@@ -17,9 +17,9 @@ const posters = [
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
-    { url: base, lastModified: new Date("2026-11-25"), changeFrequency: "daily", priority: 1, images: posters },
+    { url: `${base}/2.0`, lastModified: new Date("2026-11-25"), changeFrequency: "daily", priority: 1, images: posters },
     {
-      url: `${base}/smit`,
+      url: `${base}/2.0/smit`,
       lastModified: new Date("2026-11-18"),
       changeFrequency: "monthly",
       priority: 0.5,

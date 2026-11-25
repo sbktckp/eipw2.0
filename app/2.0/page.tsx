@@ -9,7 +9,12 @@ import Marquee from "@/components/Marquee";
 import MobileDock from "@/components/MobileDock";
 import MotionFX from "@/components/MotionFX";
 import Nav from "@/components/Nav";
+import type { Metadata } from "next";
 import { homeJsonLd } from "@/lib/seo";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/2.0", languages: { "en-IN": "/2.0", "x-default": "/2.0" } },
+};
 
 export default function Page() {
   return (

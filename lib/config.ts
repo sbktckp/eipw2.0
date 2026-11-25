@@ -232,5 +232,8 @@ export const siteConfig = {
   ] as Faq[],
 };
 
+/** Path of this edition's home page. eipw.online redirects here (see next.config.ts). */
+export const HOME = "/2.0";
+
 export const digits = (phone: string) => phone.replace(/\D/g, "");
 export const pad2 = (n: number) => String(n).padStart(2, "0");

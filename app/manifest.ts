@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "EIPW 2.0 · East India Pre-Worlds",
     short_name: "EIPW 2.0",
     description: "East India Pre-Worlds 2.0, an online BPD tournament by Kronicle, KIIT. 5th–6th December 2026.",
-    start_url: "/",
+    start_url: "/2.0",
     display: "standalone",
     background_color: "#E4FDE1",
     theme_color: "#A7371B",

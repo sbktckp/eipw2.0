@@ -1,17 +1,17 @@
-import { digits, siteConfig } from "@/lib/config";
+import { digits, HOME, siteConfig } from "@/lib/config";
 import ActionLink from "./ActionLink";
 import BackToTop from "./BackToTop";
 import ScheduleButton from "./ScheduleButton";
 import Wheel from "./Wheel";
 
 const explore = [
-  ["About", "/#about"],
-  ["Details", "/#details"],
-  ["Ways in", "/#join"],
-  ["Novice criteria", "/#room-novice"],
-  ["Chief Adjudicators", "/#cap"],
-  ["FAQ", "/#faq"],
-  ["Contact", "/#contact"],
+  ["About", `${HOME}#about`],
+  ["Details", `${HOME}#details`],
+  ["Ways in", `${HOME}#join`],
+  ["Novice criteria", `${HOME}#room-novice`],
+  ["Chief Adjudicators", `${HOME}#cap`],
+  ["FAQ", `${HOME}#faq`],
+  ["Contact", `${HOME}#contact`],
 ] as const;
 
 export default function Footer() {
@@ -134,7 +134,7 @@ export default function Footer() {
             <p>© 2026 East India Pre-Worlds · Kronicle, KIIT</p>
             <p className="foot-credit">
               Made with <span aria-label="love">♥</span> by{" "}
-              <a href="/smit" className="foot-link">
+              <a href={`${HOME}/smit`} className="foot-link">
                 Smit Bharat Patil
               </a>
             </p>

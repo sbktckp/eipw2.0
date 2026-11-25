@@ -45,7 +45,6 @@ export const metadata: Metadata = {
   category: "education",
   creator: "Kronicle, KIIT University",
   publisher: "Kronicle, KIIT University",
-  alternates: { canonical: "/", languages: { "en-IN": "/", "x-default": "/" } },
   robots: {
     index: true,
     follow: true,
@@ -56,7 +55,6 @@ export const metadata: Metadata = {
     description:
       "From the East, to the world. Online BP debate on 5–6 December 2026 · Open, Novice & Schools · INR 65,000 prize pool.",
     type: "website",
-    url: "/",
     siteName: "East India Pre-Worlds 2.0",
     locale: "en_IN",
   },

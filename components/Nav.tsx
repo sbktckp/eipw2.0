@@ -1,17 +1,18 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { HOME } from "@/lib/config";
 import ActionLink from "./ActionLink";
 import ScheduleButton from "./ScheduleButton";
 import Wheel from "./Wheel";
 
 const links = [
-  ["About", "/#about"],
-  ["Details", "/#details"],
-  ["Ways in", "/#join"],
-  ["CAP", "/#cap"],
-  ["FAQ", "/#faq"],
-  ["Contact", "/#contact"],
+  ["About", `${HOME}#about`],
+  ["Details", `${HOME}#details`],
+  ["Ways in", `${HOME}#join`],
+  ["CAP", `${HOME}#cap`],
+  ["FAQ", `${HOME}#faq`],
+  ["Contact", `${HOME}#contact`],
 ] as const;
 
 export default function Nav() {
@@ -22,7 +23,7 @@ export default function Nav() {
   // Scroll-spy: highlight the section currently in the middle of the screen.
   useEffect(() => {
     const sections = links
-      .map(([, href]) => document.querySelector<HTMLElement>(href.slice(1)))
+      .map(([, href]) => document.querySelector<HTMLElement>(`#${href.split("#")[1]}`))
       .filter((el): el is HTMLElement => !!el);
     const io = new IntersectionObserver(
       (entries) => {
@@ -59,7 +60,7 @@ export default function Nav() {
   return (
     <>
       <header className={`nav${scrolled ? " scrolled" : ""}${open ? " open" : ""}`}>
-        <a className="brand" href="/" aria-label="EIPW 2.0 home" onClick={close}>
+        <a className="brand" href={HOME} aria-label="EIPW 2.0 home" onClick={close}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img className="brand-logo" src="/logo.png" alt="" width={36} height={36} />
           <span>
@@ -69,7 +70,7 @@ export default function Nav() {
 
         <nav className="nav-links" aria-label="Primary">
           {links.map(([label, href]) => (
-            <a key={href} href={href} aria-current={`/${active}` === href ? "true" : undefined}>
+            <a key={href} href={href} aria-current={`${HOME}${active}` === href ? "true" : undefined}>
               {label}
             </a>
           ))}
@@ -100,7 +101,7 @@ export default function Nav() {
               key={href}
               href={href}
               onClick={close}
-              aria-current={`/${active}` === href ? "true" : undefined}
+              aria-current={`${HOME}${active}` === href ? "true" : undefined}
               style={{ transitionDelay: `${open ? 80 + i * 55 : 0}ms` }}
             >
               <small>{String(i + 1).padStart(2, "0")}</small>

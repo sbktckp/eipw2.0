@@ -28,7 +28,7 @@
 - Instagram: [@kronicle_official](https://www.instagram.com/kronicle_official/)
 
 ## Pages
-- [EIPW 2.0 home](https://eipw.online): all tournament details, schedule, CAP, FAQ and contacts
-- [Ways in](https://eipw.online/#join): teammate finder, novice criteria, IA/SA and Equity/Tab teams
-- [FAQ](https://eipw.online/#faq)
-- [Website credits: Smit Bharat Patil](https://eipw.online/smit): profile of the developer who built this site (Tech Lead at Kronicle)
+- [EIPW 2.0 home](https://eipw.online/2.0): all tournament details, schedule, CAP, FAQ and contacts
+- [Ways in](https://eipw.online/2.0#join): teammate finder, novice criteria, IA/SA and Equity/Tab teams
+- [FAQ](https://eipw.online/2.0#faq)
+- [Website credits: Smit Bharat Patil](https://eipw.online/2.0/smit): profile of the developer who built this site (Tech Lead at Kronicle)
