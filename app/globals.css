@@ -906,3 +906,23 @@ h2 em { padding-bottom: .04em; background: linear-gradient(currentColor, current
   .iasa.flip { grid-template-columns: 1fr auto; }
   .iasa.flip .iasa-poster { order: 2; }
 }
+
+/* CAP collage: tap to expand the four detailed cards */
+.cap-collage { display: grid; justify-items: center; gap: 18px; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.cc-frame { position: relative; display: block; width: min(620px, 100%); padding: 10px; background: #fff; border-radius: 8px; transform: rotate(-1.2deg); transition: transform .4s; box-shadow: 0 34px 60px -26px rgba(0,0,0,.75); }
+.cc-frame img { display: block; width: 100%; height: auto; border-radius: 3px; }
+.cc-frame::before, .cc-frame::after { content: ""; position: absolute; width: 96px; height: 30px; background: rgba(255,191,70,.88); box-shadow: 0 2px 6px rgba(0,0,0,.25); }
+.cc-frame::before { top: -10px; left: -26px; transform: rotate(-38deg); }
+.cc-frame::after { bottom: -10px; right: -26px; transform: rotate(-38deg); background: rgba(90,220,223,.88); }
+@media (hover: hover) { .cap-collage:hover .cc-frame { transform: rotate(0) scale(1.015); } }
+.cap-collage.is-open .cc-frame { transform: rotate(0); }
+.cc-cta, .cap-close { display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 22px; border-radius: 999px; background: var(--amber); color: var(--slate); font-weight: 700; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; box-shadow: 0 10px 24px -10px rgba(255,191,70,.8); }
+.cc-cta i { font-style: normal; animation: float 2.4s ease-in-out infinite; }
+.cap-collage.is-open .cc-cta { background: transparent; color: var(--amber); border: 2px solid var(--amber); box-shadow: none; }
+.cap-collage.is-open .cc-cta i { animation: none; }
+.cap-more { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .5s ease, opacity .4s ease; }
+.cap-more.is-open { grid-template-rows: 1fr; opacity: 1; }
+.cap-more-in { min-height: 0; overflow: hidden; }
+.cap-more.is-open .cap-more-in { padding-top: 32px; }
+.cap-close { display: flex; margin: 26px auto 4px; border: 2px solid var(--amber); background: transparent; color: var(--amber); box-shadow: none; cursor: pointer; font-family: inherit; }
+@media (prefers-reduced-motion: reduce) { .cap-more { transition: none; } }

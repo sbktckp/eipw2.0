@@ -142,6 +142,9 @@ export const siteConfig = {
     },
   ] as ScheduleDay[],
 
+  // Combined poster of the whole panel. Tapping it reveals the individual CAP cards.
+  capPanel: "/assets/cap-panel.jpg",
+
   caps: [
     {
       label: "CAP #1",
