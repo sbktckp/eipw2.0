@@ -1,5 +1,5 @@
 // ============================================================
-//  EIPW 2.0 — edit everything that changes in THIS file.
+//  EIPW 2.0: edit everything that changes in THIS file.
 //  Anything marked TBA / "#" is a placeholder waiting on info.
 // ============================================================
 window.EIPW = {
@@ -11,12 +11,12 @@ window.EIPW = {
     instagram: "https://www.instagram.com/kronicle_official/"
   },
 
-  // Countdown target (IST). Time of day is a guess — change as needed.
+  // Countdown target (IST). Time of day is a guess: change as needed.
   eventStart: "2026-12-05T09:00:00+05:30",
 
   prizePool: "TBA",
 
-  // Schedule — leave empty to show "releasing soon".
+  // Schedule: leave empty to show "releasing soon".
   // Example:
   // schedule: [
   //   { day: "Day 1", date: "5th December 2026", items: [

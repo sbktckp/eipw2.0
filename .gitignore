@@ -8,3 +8,6 @@ next-env.d.ts
 # Env files hold real keys: never commit them. Templates like .env.example are fine.
 .env*
 !.env.example
+
+# Written by `next dev` for AI coding agents; kept local only.
+AGENTS.md

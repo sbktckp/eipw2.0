@@ -23,7 +23,7 @@
     } else {
       a.addEventListener("click", (e) => {
         e.preventDefault();
-        say("Link coming soon — stay tuned!");
+        say("Link coming soon. Stay tuned!");
       });
     }
   });
@@ -49,7 +49,7 @@
       el.className = "cap-feature reveal";
       el.innerHTML = `<div class="cap-poster">
           <button class="cap-frame" data-lightbox="${c.poster}" aria-label="View ${c.name} poster">
-            <img src="${c.poster}" alt="${c.name} — ${c.label}, EIPW 2.0 poster" loading="lazy">
+            <img src="${c.poster}" alt="${c.name}, ${c.label}, EIPW 2.0 poster" loading="lazy">
           </button>
           <span class="cap-zoom">Tap poster to enlarge</span>
         </div>
